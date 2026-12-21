@@ -1,0 +1,10 @@
+S_1135 seed matches: True | b_1135 == CURVE_B: True | CURVE_N * P = O: True | admissible before S_1135: 583
+i = 8: printed 133 hex digits, 530 bits, inside Hasse interval: False
+   only in-interval value with the printed last 64 digits that kills random points: 20000000000000000000000000000000000000000000000000000000000000000265914154957be7229108bb29e2fca9035fab851af9960b2049ae94c4da6f26fb0
+   131 hex digits; N*P = O for 6 more random points: True; probable prime N, N/2, N/4: [False, False, False]; 3 | N: False
+   printed = true with two extra zeros: True
+i = 14: printed 197 hex digits, 785 bits, inside Hasse interval: False
+   only in-interval value with the printed last 64 digits that kills random points: 20000000000000000000000000000000000000000000000000000000000000000086fac3bc45efe114997bf51dc718c42e271f517257b842a2a6ad39851b0a48090
+   131 hex digits; N*P = O for 6 more random points: True; probable prime N, N/2, N/4: [False, False, False]; 3 | N: False
+   printed = true with a 66-digit prefix: True
+i = 704, -b: #E = 2*n' with n' = 0x100000...cb280886cd01, 521 bits, probable prime: True, N*P = O (6 points): True
