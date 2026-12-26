@@ -1,0 +1,104 @@
++ cd /work/pin/notes/000002-fast-p521-p384/code/small
++ find . -type f
++ sort
++ wc -l
++ sha=35
++ echo files in the code extract: 35
+files in the code extract: 35
++ grep -v c/curve.c
++ ls c/avx2.c c/comb.c c/cpu.c c/curve.c c/formulas.c c/ifma.c c/layouts.c c/machine.c c/modulus.c c/neon.c c/p384.c c/p521.c c/windows.c
++ SRC=c/avx2.c
+c/comb.c
+c/cpu.c
+c/formulas.c
+c/ifma.c
+c/layouts.c
+c/machine.c
+c/modulus.c
+c/neon.c
+c/p384.c
+c/p521.c
+c/windows.c
++ cc -O2 -std=c99 -fno-jump-tables -D_DEFAULT_SOURCE -Wall -Ic -Itests -DFASTP_NO_ASM -DFIXED= -o /work/repro/program_test tests/program_test.c c/avx2.c c/comb.c c/cpu.c c/formulas.c c/ifma.c c/layouts.c c/machine.c c/modulus.c c/neon.c c/p384.c c/p521.c c/windows.c -lm
++ echo build status 0
++ /work/repro/program_test 1
+build status 0
+cpu 2332: SKIPPED, this processor lacks sve
+cpu 67868: SKIPPED, this processor lacks sve
+cpu 330012: SKIPPED, this processor lacks lanes
+seed 1
+portable (0), P-384: ok
+portable (8), P-384: ok
+portable (24), P-384: ok
+portable (4), P-384: ok
+portable (65540), P-384: ok
+portable (65536), P-384: ok
+portable (268), P-384: ok
+portable (284), P-384: ok
+portable (65820), P-384: ok
+portable (65932), P-384: ok
+portable (327948), P-384: ok
+portable (0), P-521: ok
+portable (8), P-521: ok
+portable (24), P-521: ok
+portable (4), P-521: ok
+portable (65540), P-521: ok
+portable (65536), P-521: ok
+portable (268), P-521: ok
+portable (284), P-521: ok
+portable (65820), P-521: ok
+portable (65932), P-521: ok
+portable (327948), P-521: ok
+program_test exit 0
++ echo program_test exit 0
++ cc -O2 -std=c99 -Wall -Ic -o /work/repro/widen /work/repro/widen.c
++ echo widen build 0
++ /work/repro/widen
+widen build 0
+core              features   ifma   a batch runs in 512 bits
+Cascade Lake      0x2        no     no
+Ice Lake          0x10203    yes    no
+Sapphire Rapids   0x10203    yes    no
+Emerald Rapids    0x10203    yes    no
+Granite Rapids    0x10203    yes    no
++ echo widen exit 0
++ opt=
++ [ 256 = 512 ]
+widen exit 0
++ clang --target=x86_64-linux-gnu -O2 -std=c99 -mavx512f -mavx512dq -mavx512bw -mavx512vl -mavx512ifma -mavx512vbmi2 -D_DEFAULT_SOURCE -Ic -S -o /work/repro/ifma-256.s c/ifma.c
++ tail -3
+   26 | #include <bits/libc-header-start.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
++ echo ifma 256 build 0
+ifma 256 build 0
++ grep -c zmm /work/repro/ifma-256.s
+grep: /work/repro/ifma-256.s: No such file or directory
++ grep -c ymm /work/repro/ifma-256.s
+grep: /work/repro/ifma-256.s: No such file or directory
++ grep -c xmm /work/repro/ifma-256.s
+grep: /work/repro/ifma-256.s: No such file or directory
++ grep -c vpmadd52 /work/repro/ifma-256.s
+grep: /work/repro/ifma-256.s: No such file or directory
++ printf setting %s: zmm %s, ymm %s, xmm %s, vpmadd52 %s\n 256    
++ opt=
++ [ 512 = 512 ]
++ opt=-DFASTP_WIDE_RUNS
+setting 256: zmm , ymm , xmm , vpmadd52 
++ clang --target=x86_64-linux-gnu -O2 -std=c99 -mavx512f -mavx512dq -mavx512bw -mavx512vl -mavx512ifma -mavx512vbmi2 -D_DEFAULT_SOURCE -Ic -DFASTP_WIDE_RUNS -S -o /work/repro/ifma-512.s c/ifma.c
++ tail -3
+   26 | #include <bits/libc-header-start.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+ifma 512 build 0
++ echo ifma 512 build 0
++ grep -c zmm /work/repro/ifma-512.s
+grep: /work/repro/ifma-512.s: No such file or directory
++ grep -c ymm /work/repro/ifma-512.s
+grep: /work/repro/ifma-512.s: No such file or directory
++ grep -c xmm /work/repro/ifma-512.s
+grep: /work/repro/ifma-512.s: No such file or directory
++ grep -c vpmadd52 /work/repro/ifma-512.s
+grep: /work/repro/ifma-512.s: No such file or directory
++ printf setting %s: zmm %s, ymm %s, xmm %s, vpmadd52 %s\n 512    
+setting 512: zmm , ymm , xmm , vpmadd52 

@@ -1,0 +1,46 @@
++ cd /work/pin/notes/000002-fast-p521-p384/code/small
++ cc -O2 -std=c99 -Wall -Ic -o /work/repro/widen /work/repro/widen.c
+widen build 0
++ echo widen build 0
++ /work/repro/widen
+core              features   ifma   a batch runs in 512 bits
+Cascade Lake      0x10002    no     no
+Ice Lake          0x10003    yes    no
+Sapphire Rapids   0x10243    yes    no
+Emerald Rapids    0x12203    yes    yes
+Granite Rapids    0x10603    yes    yes
++ echo widen exit 0
++ opt=
++ [ plain = wide ]
+widen exit 0
++ clang --target=x86_64-linux-gnu -O2 -std=c99 -ffreestanding -mavx512f -mavx512dq -mavx512bw -mavx512vl -mavx512ifma -mavx512vbmi2 -Ic -S -o /work/repro/ifma-plain.s c/ifma.c
++ tail -2
++ echo ifma plain build 0
+ifma plain build 0
++ grep -c zmm /work/repro/ifma-plain.s
++ grep -c ymm /work/repro/ifma-plain.s
++ grep -c xmm /work/repro/ifma-plain.s
++ grep -c vpmadd52 /work/repro/ifma-plain.s
++ grep -cE ^	[a-z] /work/repro/ifma-plain.s
++ printf setting %s: zmm %s, ymm %s, xmm %s, vpmadd52 %s, instructions %s\n plain 0 0 0 0 489
++ opt=
++ [ wide = wide ]
++ opt=-DFASTP_WIDE_RUNS
+setting plain: zmm 0, ymm 0, xmm 0, vpmadd52 0, instructions 489
++ clang --target=x86_64-linux-gnu -O2 -std=c99 -ffreestanding -mavx512f -mavx512dq -mavx512bw -mavx512vl -mavx512ifma -mavx512vbmi2 -Ic -DFASTP_WIDE_RUNS -S -o /work/repro/ifma-wide.s c/ifma.c
++ tail -2
+ifma wide build 0
++ echo ifma wide build 0
++ grep -c zmm /work/repro/ifma-wide.s
++ grep -c ymm /work/repro/ifma-wide.s
++ grep -c xmm /work/repro/ifma-wide.s
++ grep -c vpmadd52 /work/repro/ifma-wide.s
++ grep -cE ^	[a-z] /work/repro/ifma-wide.s
+setting wide: zmm 0, ymm 0, xmm 0, vpmadd52 0, instructions 489
++ printf setting %s: zmm %s, ymm %s, xmm %s, vpmadd52 %s, instructions %s\n wide 0 0 0 0 489
++ grep -n WIDE c/public.h
++ head -8
+690:static uint64_t widened(const curve *c) { return c->constants[CPU] & (FASTP_MIXED | FASTP_SHORT) ? WIDE : 0; }
++ grep+  -rn zmm\|512 c/ifma.c
+head -8
+1:/* The field for AVX-512 IFMA, which multiplies the low 52 bits of two words (chapter 10). Limb k of element i is word

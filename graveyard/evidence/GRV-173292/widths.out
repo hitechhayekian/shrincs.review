@@ -1,0 +1,34 @@
++ cd /work/pin/notes/000002-fast-p521-p384/code/small
++ grep -n WIDE\|wide c/ifma.c
++ head -12
++ opt=-DFASTP_X86
++ [ plain = wide ]
++ clang --target=x86_64-linux-gnu -O2 -std=c99 -ffreestanding -mavx512f -mavx512dq -mavx512bw -mavx512vl -mavx512ifma -mavx512vbmi2 -Ic -DFASTP_X86 -S -o /work/repro/x-plain.s c/ifma.c
++ tail -2
+      |         ^
+1 warning generated.
++ echo ifma plain build 0
+ifma plain build 0
++ grep -c zmm /work/repro/x-plain.s
++ grep -c ymm /work/repro/x-plain.s
++ grep -c xmm /work/repro/x-plain.s
++ grep -c vpmadd52 /work/repro/x-plain.s
++ grep -cE ^	[a-z] /work/repro/x-plain.s
+setting plain: zmm 0, ymm 0, xmm 0, vpmadd52 0, instructions 489
++ printf setting %s: zmm %s, ymm %s, xmm %s, vpmadd52 %s, instructions %s\n plain 0 0 0 0 489
++ opt=-DFASTP_X86
++ [ wide = wide ]
++ opt=-DFASTP_X86 -DFASTP_WIDE_RUNS
++ clang --target=x86_64-linux-gnu -O2 -std=c99 -ffreestanding -mavx512f -mavx512dq -mavx512bw -mavx512vl -mavx512ifma -mavx512vbmi2 -Ic -DFASTP_X86 -DFASTP_WIDE_RUNS -S -o /work/repro/x-wide.s c/ifma.c
++ tail -2
+      |         ^
+1 warning generated.
+ifma wide build 0
++ echo ifma wide build 0
++ grep -c zmm /work/repro/x-wide.s
++ grep -c ymm /work/repro/x-wide.s
++ grep -c xmm /work/repro/x-wide.s
++ grep -c vpmadd52 /work/repro/x-wide.s
++ grep -cE ^	[a-z] /work/repro/x-wide.s
++ printf setting %s: zmm %s, ymm %s, xmm %s, vpmadd52 %s, instructions %s\n wide 0 0 0 0 489
+setting wide: zmm 0, ymm 0, xmm 0, vpmadd52 0, instructions 489
