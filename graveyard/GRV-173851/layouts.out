@@ -1,0 +1,109 @@
+p = 2^521 - 1, prime: True
+521 is prime, so every limb count below it is coprime to 521; the counts are checked anyway.
+
+== 000002 ifma / ifma128
+   11 limbs, the tree states 47 and 48 (writeup/09-field-scalar.md L183, writeup/10-field-vector.md L507)
+   gcd(11, 521) = 1; l^-1 mod 521 = 379, the permutation of the note's theorem
+   the irrational base e_i = ceil(521 i / 11) gives 4 limbs of 48 bits and 7 of 47, summing to 521, in the pattern 10100100100
+   the uniform radix of ceil(521/11) = 48 bits with a short top limb is 10 of 48 and one of 41, spanning 528 with 7 spare bit(s)
+   the two DIFFER in shape: the irrational base interleaves its narrow limbs
+   either way the note's theorem (writeup/09-field-scalar.md L162) makes them one ring, the mixed radix being the fixed one with its limbs permuted by l^-1 = 379 mod 521
+   round trip through the representation, 200 random elements: all exact
+   multiplication in its own columns with its own fold, 200 random pairs: every product equals (x*y) mod p
+   worst column at full 48-bit limbs: 100 bits (11 products of 96 bits), observed on random operands 99 bits
+   IFMA splits each product between a low and a high accumulator (vpmadd52luq, huq), so a lane holds 11 half-products of 52 bits: 56 bits
+   the 64-bit lane that must hold it: fits, 8 bits spare (and the tree's 47 and 48 bit limbs are narrower still, which is why they are not 52)
+
+== 000002 mulx (scalar, 64-bit)
+   9 limbs, the tree states 58, top 57 (writeup/09-field-scalar.md L20, L34)
+   gcd(9, 521) = 1; l^-1 mod 521 = 58, the permutation of the note's theorem
+   the irrational base e_i = ceil(521 i / 9) gives 8 limbs of 58 bits and 1 of 57, summing to 521, in the pattern 111111110
+   the uniform radix of ceil(521/9) = 58 bits with a short top limb is 8 of 58 and one of 57, spanning 522 with 1 spare bit(s)
+   the two COINCIDE, the irrational base degenerating to the uniform one here
+   either way the note's theorem (writeup/09-field-scalar.md L162) makes them one ring, the mixed radix being the fixed one with its limbs permuted by l^-1 = 58 mod 521
+   round trip through the representation, 200 random elements: all exact
+   multiplication in its own columns with its own fold, 200 random pairs: every product equals (x*y) mod p
+   worst column at full 58-bit limbs: 120 bits (9 products of 116 bits), observed on random operands 118 bits
+   the accumulator that must hold it is 128 bits for a 64-bit lane: fits, 8 bits spare
+
+== 000002 avx2 C and Rust
+   18 limbs, the tree states 29 signed (writeup/09-field-scalar.md L185, writeup/10-field-vector.md L222)
+   gcd(18, 521) = 1; l^-1 mod 521 = 29, the permutation of the note's theorem
+   the irrational base e_i = ceil(521 i / 18) gives 17 limbs of 29 bits and 1 of 28, summing to 521, in the pattern 111111111111111110
+   the uniform radix of ceil(521/18) = 29 bits with a short top limb is 17 of 29 and one of 28, spanning 522 with 1 spare bit(s)
+   the two COINCIDE, the irrational base degenerating to the uniform one here
+   either way the note's theorem (writeup/09-field-scalar.md L162) makes them one ring, the mixed radix being the fixed one with its limbs permuted by l^-1 = 29 mod 521
+   round trip through the representation, 200 random elements: all exact
+   multiplication in its own columns with its own fold, 200 random pairs: every product equals (x*y) mod p
+   worst column at full 29-bit limbs: 63 bits (18 products of 58 bits), observed on random operands 61 bits
+   the accumulator that must hold it is 64 bits for a 32-bit lane: fits, 1 bits spare
+
+== 000002 Go avx2
+   20 limbs, the tree states 26 signed (writeup/10-field-vector.md L242)
+   gcd(20, 521) = 1; l^-1 mod 521 = 495, the permutation of the note's theorem
+   the irrational base e_i = ceil(521 i / 20) gives 1 limbs of 27 bits and 19 of 26, summing to 521, in the pattern 10000000000000000000
+   the uniform radix of ceil(521/20) = 27 bits with a short top limb is 19 of 27 and one of 8, spanning 540 with 19 spare bit(s)
+   the two DIFFER in shape: the irrational base interleaves its narrow limbs
+   either way the note's theorem (writeup/09-field-scalar.md L162) makes them one ring, the mixed radix being the fixed one with its limbs permuted by l^-1 = 495 mod 521
+   round trip through the representation, 200 random elements: all exact
+   multiplication in its own columns with its own fold, 200 random pairs: every product equals (x*y) mod p
+   worst column at full 27-bit limbs: 59 bits (20 products of 54 bits), observed on random operands 57 bits
+   the accumulator that must hold it is 64 bits for a 32-bit lane: fits, 5 bits spare
+
+== 000002 neon C and Rust
+   18 limbs, the tree states 29 in pairs (writeup/10-field-vector.md L442)
+   gcd(18, 521) = 1; l^-1 mod 521 = 29, the permutation of the note's theorem
+   the irrational base e_i = ceil(521 i / 18) gives 17 limbs of 29 bits and 1 of 28, summing to 521, in the pattern 111111111111111110
+   the uniform radix of ceil(521/18) = 29 bits with a short top limb is 17 of 29 and one of 28, spanning 522 with 1 spare bit(s)
+   the two COINCIDE, the irrational base degenerating to the uniform one here
+   either way the note's theorem (writeup/09-field-scalar.md L162) makes them one ring, the mixed radix being the fixed one with its limbs permuted by l^-1 = 29 mod 521
+   round trip through the representation, 200 random elements: all exact
+   multiplication in its own columns with its own fold, 200 random pairs: every product equals (x*y) mod p
+   worst column at full 29-bit limbs: 63 bits (18 products of 58 bits), observed on random operands 61 bits
+   the accumulator that must hold it is 64 bits for a 32-bit lane: fits, 1 bits spare
+
+== 000002 Go neon and sve
+   9 limbs, the tree states 58 (writeup/10-field-vector.md L462, L511)
+   gcd(9, 521) = 1; l^-1 mod 521 = 58, the permutation of the note's theorem
+   the irrational base e_i = ceil(521 i / 9) gives 8 limbs of 58 bits and 1 of 57, summing to 521, in the pattern 111111110
+   the uniform radix of ceil(521/9) = 58 bits with a short top limb is 8 of 58 and one of 57, spanning 522 with 1 spare bit(s)
+   the two COINCIDE, the irrational base degenerating to the uniform one here
+   either way the note's theorem (writeup/09-field-scalar.md L162) makes them one ring, the mixed radix being the fixed one with its limbs permuted by l^-1 = 58 mod 521
+   round trip through the representation, 200 random elements: all exact
+   multiplication in its own columns with its own fold, 200 random pairs: every product equals (x*y) mod p
+   worst column at full 58-bit limbs: 120 bits (9 products of 116 bits), observed on random operands 118 bits
+   the accumulator that must hold it is 128 bits for a 64-bit lane: fits, 8 bits spare
+
+== libsecp521r1 field_9x58
+   9 limbs, the tree states 58, top 57 (p521/src/field_9x58.h L12)
+   gcd(9, 521) = 1; l^-1 mod 521 = 58, the permutation of the note's theorem
+   the irrational base e_i = ceil(521 i / 9) gives 8 limbs of 58 bits and 1 of 57, summing to 521, in the pattern 111111110
+   the uniform radix of ceil(521/9) = 58 bits with a short top limb is 8 of 58 and one of 57, spanning 522 with 1 spare bit(s)
+   the two COINCIDE, the irrational base degenerating to the uniform one here
+   either way the note's theorem (writeup/09-field-scalar.md L162) makes them one ring, the mixed radix being the fixed one with its limbs permuted by l^-1 = 58 mod 521
+   round trip through the representation, 200 random elements: all exact
+   multiplication in its own columns with its own fold, 200 random pairs: every product equals (x*y) mod p
+   worst column at full 58-bit limbs: 120 bits (9 products of 116 bits), observed on random operands 119 bits
+   the accumulator that must hold it is 128 bits for a 64-bit lane: fits, 8 bits spare
+
+== libsecp521r1 field_21x25
+   21 limbs, the tree states 25, top 21 (p521/src/field_21x25.h L12)
+   gcd(21, 521) = 1; l^-1 mod 521 = 397, the permutation of the note's theorem
+   the irrational base e_i = ceil(521 i / 21) gives 17 limbs of 25 bits and 4 of 24, summing to 521, in the pattern 111110111101111011110
+   the uniform radix of ceil(521/21) = 25 bits with a short top limb is 20 of 25 and one of 21, spanning 525 with 4 spare bit(s)
+   the two DIFFER in shape: the irrational base interleaves its narrow limbs
+   either way the note's theorem (writeup/09-field-scalar.md L162) makes them one ring, the mixed radix being the fixed one with its limbs permuted by l^-1 = 397 mod 521
+   round trip through the representation, 200 random elements: all exact
+   multiplication in its own columns with its own fold, 200 random pairs: every product equals (x*y) mod p
+   worst column at full 25-bit limbs: 55 bits (21 products of 50 bits), observed on random operands 53 bits
+   the accumulator that must hold it is 64 bits for a 32-bit lane: fits, 9 bits spare
+
+== the two trees side by side
+   64-bit scalar: the note's mulx and libsecp521r1's field_9x58 are the same layout,
+   nine limbs of 58 bits with a 57-bit top, 522 bits spanned and one bit spare, which is
+   what makes t^9 = 2^522 = 2 mod p and folds the reduction into the Toeplitz product.
+   32-bit: they differ. libsecp521r1 uses 21 limbs of 25 bits (top 21, 525 spanned, 4 spare);
+   the note's C and Rust AVX2 and NEON use 18 of 29 (top 28, 522, 1 spare) and its Go AVX2
+   uses 20 of 26 bits as stated, 27 by the ceiling, which the program reports above.
+   IFMA has no counterpart in libsecp521r1 at all: the pin has no AVX-512 path, its two
+   field files being the only representations in the tree.

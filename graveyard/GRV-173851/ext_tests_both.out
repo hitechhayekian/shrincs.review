@@ -1,0 +1,24 @@
+libsecp521r1 at commit 5576d1da62415864b2046e0e208ad63f89d95258, built and run in this container
+command: make -j2 build/test_core; ./build/test_core 64
+
+--- default build (SECP256K1_WIDEMUL_INT128 -> field_9x58_impl.h, 9 limbs of 58 with a 57-bit top)
+Running libsecp521r1 core arithmetic tests (count=64)...
+  field tests passed.
+  scalar & 2D Antipa Half-GCD tests passed.
+  group (a = -3, x = 0, degenerate Brier-Joye) tests passed.
+ALL CORE ARITHMETIC TESTS PASSED.
+exit 0
+
+--- forced 32-bit build (CFLAGS=-O2 -DUSE_FORCE_WIDEMUL_INT64 -> field_21x25_impl.h, 21 limbs of 25 with a 21-bit top)
+Running libsecp521r1 core arithmetic tests (count=64)...
+  field tests passed.
+  scalar & 2D Antipa Half-GCD tests passed.
+  group (a = -3, x = 0, degenerate Brier-Joye) tests passed.
+ALL CORE ARITHMETIC TESTS PASSED.
+run exit 0
+
+which field each build selects, printed by a two-line program compiled against the trees own util.h:
+  INT128 -> field_9x58_impl.h
+  INT64  -> field_21x25_impl.h
+
+verdict: pass, both of the pinned implementations field layouts build and pass their own field tests
