@@ -1,0 +1,20 @@
+pinned tree 5365f5e1, src/descriptor/mod.rs blob 258589b54074038be4c67f9edf8e6d81bf2ef988
+psbt/finalizer.rs blob 09a92efde269cf0e2e97b9d30bd95602b57f3bac
+
+== the question, executed against the pin ==
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.03s
+     Running tests/stale.rs (/build/target/debug/build/miniscript/420557d22544d9b7/out/stale-420557d22544d9b7)
+
+running 2 tests
+checked separately in the library's own satisfy test, which passes
+test a_second_successful_satisfier_does_replace_it ... ok
+satisfy returned: Some("could not satisfy")
+witness before:   [[1, 2, 3], [4]]
+witness after:    [[1, 2, 3], [4]]
+script_sig before: deadbeef
+script_sig after:  deadbeef
+ANSWER: yes - satisfy returned Err and left both fields exactly as they were
+test failed_satisfaction_leaves_the_earlier_witness ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

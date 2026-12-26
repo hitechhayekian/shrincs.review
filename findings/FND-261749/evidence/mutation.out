@@ -1,0 +1,30 @@
+pinned tree 5365f5e1; src/descriptor/mod.rs blob 258589b54074038be4c67f9edf8e6d81bf2ef988 (pin: 258589b54074038be4c67f9edf8e6d81bf2ef988)
+
+pinned: every library test whose name contains satisf
+test descriptor::mux::tests::satisfaction_weight ... ok
+test descriptor::mux::tests::satisfy_orders_and_selects_signatures ... ok
+test policy::concrete::tests::translate_unsatisfiable_pk ... ok
+test descriptor::tests::satisfy ... ok
+test plan::test::test_plan_satisfy_wsh ... ok
+test plan::test::test_plan_satisfy_sh_wsh ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 131 filtered out; finished in 0.00s
+
+mutant m1: txin.witness and txin.script_sig cleared BEFORE get_satisfaction
+mutant blob 5c5df13edef6b39de518a6bf67871bf616e14431
+test descriptor::mux::tests::satisfaction_weight ... ok
+test descriptor::mux::tests::satisfy_orders_and_selects_signatures ... ok
+test plan::test::test_plan_satisfy_wsh ... ok
+test policy::concrete::tests::translate_unsatisfiable_pk ... ok
+test plan::test::test_plan_satisfy_sh_wsh ... ok
+test descriptor::tests::satisfy ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 131 filtered out; finished in 0.00s
+
+the same mutant against the test written for this lease:
+test a_second_successful_satisfier_does_replace_it ... ok
+test failed_satisfaction_leaves_the_earlier_witness ... FAILED
+thread 'failed_satisfaction_leaves_the_earlier_witness' (4056) panicked at tests/stale.rs:42:5:
+assertion `left == right` failed: the earlier witness is still present
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+restored from the pinned tree; blob 258589b54074038be4c67f9edf8e6d81bf2ef988
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
