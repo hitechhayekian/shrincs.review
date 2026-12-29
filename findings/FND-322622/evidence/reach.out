@@ -1,0 +1,127 @@
+######## Reach: trying to make the pinned code do the wrong thing at these three members
+ran at 08:51:46Z against mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a
+                        and mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+CARGO_TARGET_DIR=/build/fix/target
+
+--- 1. does the decoder accept the case the printer does not write? ---
+the arms of the shared decoder, src/descriptor/mr.rs:150-154:
+  |    let nibble = |c: u8| match c {
+  |        b'0'..=b'9' => Some(c - b'0'),
+  |        b'a'..=b'f' => Some(c - b'a' + 10),
+  |        b'A'..=b'F' => Some(c - b'A' + 10),
+  |        _ => None,
+the same two arms inside ShrincsPk::from_str, src/descriptor/mux.rs:
+  |142:            b'a'..=b'f' => Some(c - b'a' + 10),
+  |143:            b'A'..=b'F' => Some(c - b'A' + 10),
+
+the six proposed tests on the pinned tree, which include the uppercase and the mixed-case
+round trip for P-521 and the uppercase round trip for SHRINCS, so this is run, not read:
+  cargo exit status: 0   (taken before any pipe)
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+  So a key printed in either case parses back to the same bytes: no input makes the
+  pinned code hand out or accept a wrong key through these members. What is missing is
+  a test, not a fix.
+
+--- 2. can either to_bytes be reached from inside the crate at all? ---
+every to_bytes and into_bytes call in the whole package, nothing omitted and nothing cut:
+  src/lib.rs:240:            SigType::Ecdsa => hash160::Hash::hash(&self.to_public_key().to_bytes()),
+  src/miniscript/iter.rs:251:            .map(|pk| hash160::Hash::hash(&pk.to_bytes()))
+  src/miniscript/satisfy.rs:719:                    Some(pk.to_public_key().to_bytes())
+  src/miniscript/satisfy.rs:727:                    let pk = pk.to_bytes();
+  src/miniscript/satisfy.rs:763:            Placeholder::TapScript(s) => Some(s.to_bytes()),
+  src/psbt/finalizer.rs:78:                wit.push(script.to_bytes());
+  src/psbt/finalizer.rs:109:            wit.push(ms.encode().into_bytes());
+  src/psbt/finalizer.rs:183:        let pk_bytes = &script_pubkey.to_bytes();
+  src/psbt/finalizer.rs:397:        wit.push(script.to_bytes());
+  src/psbt/mod.rs:1256:                            info.script.into_bytes(),
+  src/interpreter/inner.rs:445:                wpkh_stack: Witness::from_slice(&[dummy_sig_vec.clone(), key.to_bytes()]),
+  src/interpreter/inner.rs:446:                wpkh_stack_justkey: Witness::from_slice(&[key.to_bytes()]),
+  src/interpreter/inner.rs:451:                sh_wpkh_stack: Witness::from_slice(&[dummy_sig_vec, key.to_bytes()]),
+  src/interpreter/inner.rs:452:                sh_wpkh_stack_justkey: Witness::from_slice(&[key.to_bytes()]),
+  src/interpreter/inner.rs:517:        let mut spk = comp.pk_spk.to_bytes();
+  src/interpreter/inner.rs:524:        let mut spk = comp.pk_spk.to_bytes();
+  src/interpreter/inner.rs:750:        let wit_stack = Witness::from_slice(&[witness_script.to_bytes()]);
+  src/interpreter/inner.rs:760:        let wit = Witness::from_slice(&[spk.to_bytes()]);
+  src/interpreter/inner.rs:785:        let wit_stack = Witness::from_slice(&[witness_script.to_bytes()]);
+  src/interpreter/inner.rs:805:        let wit = Witness::from_slice(&[spk.to_bytes()]);
+  src/interpreter/mod.rs:1181:        let pk_bytes = pks[1].to_public_key().to_bytes();
+  src/interpreter/mod.rs:1267:        let pk_bytes = pks[1].to_public_key().to_bytes();
+  src/interpreter/mod.rs:1332:        let pk_bytes = pks[1].to_public_key().to_bytes();
+  src/plan.rs:312:                stack.push(witness_script.into_bytes());
+  src/plan.rs:1203:        assert_eq!(witness.last().unwrap(), &exp_witness_script.into_bytes());
+  src/plan.rs:1246:        assert_eq!(witness.last().unwrap(), &exp_witness_script.into_bytes());
+  src/policy/compiler.rs:1447:                keys[7].to_bytes(),
+  src/policy/compiler.rs:1449:                keys[6].to_bytes(),
+  src/policy/compiler.rs:1451:                keys[5].to_bytes(),
+  src/descriptor/segwitv0.rs:168:        witness.push(witness_script.into_bytes());
+  src/descriptor/segwitv0.rs:184:        witness.push(self.inner_script().into_bytes());
+  src/descriptor/segwitv0.rs:418:            let witness = vec![sig_vec, self.pk.to_public_key().to_bytes()];
+  src/descriptor/tr.rs:538:                wit.push(leaf_script.0.into_bytes());
+  src/descriptor/sh.rs:364:                script_witness.push(smv.encode().into_bytes());
+  src/descriptor/sh.rs:371:                script_witness.push(ms.encode().into_bytes());
+  src/descriptor/sh.rs:394:                script_witness.push(ms.encode().into_bytes());
+  src/descriptor/mux.rs:368:            let push = PushBytesBuf::try_from(key.to_bytes()).expect("flagged keys are short");
+  src/descriptor/mux.rs:643:        let mut bytes = good.to_bytes();
+  src/descriptor/mux.rs:651:            .to_bytes();
+  src/descriptor/mux.rs:869:        assert_eq!(witness[2], mux_script.to_bytes());
+  src/descriptor/mr.rs:446:        let mut key = self.to_bytes();
+  src/descriptor/mr.rs:603:            let push = PushBytesBuf::try_from(key.to_bytes()).expect("keys are short");
+  src/descriptor/mr.rs:1063:                wit.push(info.script.into_bytes());
+  src/descriptor/mr.rs:1321:        assert_eq!(wit[1], leaves[2].script.to_bytes());
+  src/descriptor/mr.rs:1325:        assert_eq!(wit[1], leaves[0].script.to_bytes());
+  src/descriptor/mr.rs:1381:                info.script.to_bytes()
+  src/descriptor/mr.rs:1411:                leaves[1].script.to_bytes(),
+  src/descriptor/mr.rs:1436:        let bytes = key.to_bytes();
+  src/descriptor/mr.rs:1466:        let bytes = key.to_bytes();
+  src/descriptor/mr.rs:1748:                leaves[0].script.to_bytes(),
+  src/descriptor/mr.rs:1776:                leaves[1].script.to_bytes(),
+  src/descriptor/mod.rs:1394:                witness: Witness::from_slice(&[sigser.clone(), pk.to_bytes()]),
+  src/descriptor/mod.rs:1417:                witness: Witness::from_slice(&[sigser.clone(), pk.to_bytes()]),
+  src/descriptor/mod.rs:1454:                witness: Witness::from_slice(&[sigser.clone(), ms.encode().into_bytes()]),
+  src/descriptor/mod.rs:1469:                witness: Witness::from_slice(&[sigser.clone(), ms.encode().into_bytes()]),
+  tests/p521_codec.rs:23:    assert_eq!(key.to_bytes(), bytes(), "to_bytes must return the parsed bytes");
+  tests/p521_codec.rs:34:    assert_eq!(from_upper.to_bytes(), bytes());
+  tests/p521_codec.rs:58:    assert_eq!(key.to_bytes(), bytes());
+  tests/p521_codec.rs:90:    assert_eq!(key.to_bytes(), shrincs_bytes(), "to_bytes must return the parsed bytes");
+  tests/p521_codec.rs:102:    assert_eq!(from_upper.to_bytes(), shrincs_bytes());
+
+the receivers of the three that sit inside test modules:
+  |        let key = leaf.keys()[0];
+  |        assert!(matches!(key, MrKey::HybridSecp256k1(..)));
+  |        assert_eq!(key.encoded_len(), 147);
+  |        assert_eq!(key.key_type(), Some(P2MR_KEY_TYPE_HYBRID_SECP256K1));
+  |        assert_eq!(key.key_version(), 0x07);
+  |        assert_eq!(key.shrincs().unwrap().to_string(), shrincs(1));
+  |        assert_eq!(key.p521().unwrap().to_string(), p521(2));
+  |        assert_eq!(key.secp256k1(), Some(&secp1));
+  |        let bytes = key.to_bytes();
+  |        assert_eq!(key.key_version(), 0x06);
+  |        assert_eq!(key.shrincs(), None);
+  |        assert_eq!(key.p521().unwrap().to_string(), p521(3));
+  |        assert_eq!(key.secp256k1(), Some(&secp1));
+  |        let bytes = key.to_bytes();
+  |        let good = Leaf::from_str(&format!("multi_mux(1,{},{})", K1, K2))
+  |            .unwrap()
+  |            .encode();
+  |        let mut bytes = good.to_bytes();
+  the first two are MrKey::to_bytes on leaf.keys()[0], an MrKey; the third is
+  ScriptBuf::to_bytes on the script .encode() returned.
+
+the calls in the one file outside src/descriptor/ that names ShrincsPk at all:
+  src/miniscript/satisfy.rs:719:                    Some(pk.to_public_key().to_bytes())
+  src/miniscript/satisfy.rs:727:                    let pk = pk.to_bytes();
+  src/miniscript/satisfy.rs:763:            Placeholder::TapScript(s) => Some(s.to_bytes()),
+  that is bitcoin::PublicKey::to_bytes on the result of to_public_key(), not either
+  accessor of this record.
+
+and the two type names nowhere else in the package:
+  P521Pk outside src/descriptor/: tests/p521_codec.rs 
+  ShrincsPk outside src/descriptor/: src/miniscript/satisfy.rs src/psbt/mod.rs tests/p521_codec.rs 
+  (src/descriptor/mod.rs re-exports them; no other file of the package names either)

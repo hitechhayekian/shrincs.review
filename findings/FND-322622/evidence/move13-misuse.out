@@ -1,0 +1,31 @@
+######## move 13: the gate called as a careless or hostile caller would call it
+ran at 08:25:53Z against mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a
+
+ --> Cargo.toml:6:12
+running 1 test
+the honest control block: 33 bytes, first byte 0xc3, 1 siblings
+  empty                                                0 bytes -> refused
+  the control byte alone, no branch                    1 bytes -> refused
+  the lowest bit cleared                               33 bytes -> refused
+  a branch one byte short                              32 bytes -> refused
+  a branch one byte long                               34 bytes -> refused
+  a sibling of zeroes                                  33 bytes -> refused
+  one bit of the branch flipped                        33 bytes -> refused
+  an unknown leaf version                              33 bytes -> refused
+  a branch of 129 siblings, one past MR_MAX_DEPTH      4129 bytes -> refused
+  a branch of 128 siblings, the last allowed depth     4097 bytes -> refused
+  the branch doubled                                   65 bytes -> refused
+  the branch of another leaf of the same tree          65 bytes -> refused
+RESULT 12 of 12 malformed control blocks refused, none panicked
+and each is carried by psbt_leaf_script_key unchanged, 12 of 12
+test malformed_control_blocks_are_refused ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+ --> Cargo.toml:6:12
+running 1 test
+  the gate returns the leaf version Pqc and the leaf hash c93587219e28d98c6f28c326573baa768ad0609a93e22be28cec01061b1a7beb, and nothing about the script's shape
+  the separate template check accepts the same script: true
+RESULT the gate answers membership, the template check answers shape, and both are applied
+test the_script_the_commitment_proves_is_not_checked_to_be_a_leaf_template ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+

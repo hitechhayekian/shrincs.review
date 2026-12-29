@@ -1,0 +1,12 @@
+pinned blobs of the files under test:
+  0c4f5d64599007ab1430218d594e7534c4b8be5a  src/descriptor/mr.rs
+  258589b54074038be4c67f9edf8e6d81bf2ef988  src/descriptor/mod.rs
+  d73446db6145935a5c7a24d62a581136cecaf27c  src/util.rs
+deviations from the pinned manifest:
+68:members = []
+
+=== default features ===
+test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.74s
+=== with the compiler feature ===
+test result: ok. 150 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.97s

@@ -1,0 +1,360 @@
+################ pass 1, started 08:18:00Z ################
+=== E0 control: the pinned tree, unchanged ===
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.83s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+=== M1: P521Pk::to_bytes returns a constant (mr.rs:181) ===
+  |181:    pub const fn to_bytes(self) -> [u8; P521_PUBLIC_KEY_SIZE] { [0u8; P521_PUBLIC_KEY_SIZE] }
+  mr.rs blob f00acf5bdcb14c57048876a9dc5535d4775b0213   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.75s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test mixed_case_hex_parses_to_the_same_key ... FAILED
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... FAILED
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== M2: ShrincsPk::to_bytes returns a constant (mux.rs:99) ===
+  |99:    pub const fn to_bytes(self) -> [u8; SHRINCS_PUBLIC_KEY_SIZE] { [0u8; SHRINCS_PUBLIC_KEY_SIZE] }
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob 79b56e9df6dc29be81678b9cc6899865b567913a
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.70s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... FAILED
+  test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== M3: the P-521 printer writes uppercase hex (mr.rs:187-194) ===
+  |impl fmt::Display for P521Pk {
+  |    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+  |        for b in &self.0 {
+  |            write!(f, "{:02X}", b)?;
+  |        }
+  |        Ok(())
+  |    }
+  |}
+  mr.rs blob 4c556eead9f6fe9cb494d857cf16f6f14d0a861e   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.69s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== C1 contrast: P521Pk::as_bytes returns a constant ===
+  mr.rs blob bbfeb2d07154257a8ba8dc1de2f64247541d029a   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test descriptor::mr::tests::leaf_scripts ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_keys ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_descriptor_and_weights ... FAILED
+  test result: FAILED. 134 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  error: test failed, to rerun pass `--lib`
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.69s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== C2 contrast: ShrincsPk::as_bytes returns a constant ===
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob c057a943c251d1e2444fd2d0614eee71e6e042d4
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test descriptor::mr::tests::secp256k1_hybrid_keys ... FAILED
+  test descriptor::mr::tests::leaf_scripts ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_descriptor_and_weights ... FAILED
+  test descriptor::mux::tests::leaf_string_round_trip_and_script ... FAILED
+  test descriptor::mux::tests::psbt_update_and_finalize ... FAILED
+  test result: FAILED. 132 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  error: test failed, to rerun pass `--lib`
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.69s
+  --- the six proposed tests ---
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== C3 contrast: the SHRINCS printer writes uppercase hex ===
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob e304e1fdf97e5155cba7ef303caffe122cb7d71b
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test descriptor::mr::tests::leaf_scripts ... FAILED
+  test descriptor::mux::tests::leaf_string_round_trip_and_script ... FAILED
+  test result: FAILED. 135 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  error: test failed, to rerun pass `--lib`
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.98s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== C4 contrast: the lowercase arm of parse_hex removed, which the suite must notice ===
+  mr.rs blob 89b34d26e4b4f512dc41be6cba090b9ddc962ccf   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test descriptor::mr::tests::secp256k1_hybrid_psbt_finalize ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_keys ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_descriptor_and_weights ... FAILED
+  test result: FAILED. 134 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  error: test failed, to rerun pass `--lib`
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.72s
+  --- the six proposed tests ---
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test mixed_case_hex_parses_to_the_same_key ... FAILED
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... FAILED
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== E6 control: the pinned tree again ===
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.70s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+################ pass 1 finished 08:19:58Z ################
+################ pass 2, started 08:19:58Z ################
+=== E0 control: the pinned tree, unchanged ===
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.72s
+  --- the six proposed tests ---
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+=== M1: P521Pk::to_bytes returns a constant (mr.rs:181) ===
+  |181:    pub const fn to_bytes(self) -> [u8; P521_PUBLIC_KEY_SIZE] { [0u8; P521_PUBLIC_KEY_SIZE] }
+  mr.rs blob f00acf5bdcb14c57048876a9dc5535d4775b0213   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.68s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test mixed_case_hex_parses_to_the_same_key ... FAILED
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... FAILED
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== M2: ShrincsPk::to_bytes returns a constant (mux.rs:99) ===
+  |99:    pub const fn to_bytes(self) -> [u8; SHRINCS_PUBLIC_KEY_SIZE] { [0u8; SHRINCS_PUBLIC_KEY_SIZE] }
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob 79b56e9df6dc29be81678b9cc6899865b567913a
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.67s
+  --- the six proposed tests ---
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... FAILED
+  test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== M3: the P-521 printer writes uppercase hex (mr.rs:187-194) ===
+  |impl fmt::Display for P521Pk {
+  |    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+  |        for b in &self.0 {
+  |            write!(f, "{:02X}", b)?;
+  |        }
+  |        Ok(())
+  |    }
+  |}
+  mr.rs blob 4c556eead9f6fe9cb494d857cf16f6f14d0a861e   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.68s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== C1 contrast: P521Pk::as_bytes returns a constant ===
+  mr.rs blob bbfeb2d07154257a8ba8dc1de2f64247541d029a   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test descriptor::mr::tests::leaf_scripts ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_descriptor_and_weights ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_keys ... FAILED
+  test result: FAILED. 134 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  error: test failed, to rerun pass `--lib`
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.81s
+  --- the six proposed tests ---
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== C2 contrast: ShrincsPk::as_bytes returns a constant ===
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob c057a943c251d1e2444fd2d0614eee71e6e042d4
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test descriptor::mr::tests::secp256k1_hybrid_keys ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_descriptor_and_weights ... FAILED
+  test descriptor::mr::tests::leaf_scripts ... FAILED
+  test descriptor::mux::tests::leaf_string_round_trip_and_script ... FAILED
+  test descriptor::mux::tests::psbt_update_and_finalize ... FAILED
+  test result: FAILED. 132 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  error: test failed, to rerun pass `--lib`
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.66s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== C3 contrast: the SHRINCS printer writes uppercase hex ===
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob e304e1fdf97e5155cba7ef303caffe122cb7d71b
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test descriptor::mr::tests::leaf_scripts ... FAILED
+  test descriptor::mux::tests::leaf_string_round_trip_and_script ... FAILED
+  test result: FAILED. 135 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  error: test failed, to rerun pass `--lib`
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.68s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== C4 contrast: the lowercase arm of parse_hex removed, which the suite must notice ===
+  mr.rs blob 89b34d26e4b4f512dc41be6cba090b9ddc962ccf   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test descriptor::mr::tests::secp256k1_hybrid_keys ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_psbt_finalize ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_descriptor_and_weights ... FAILED
+  test result: FAILED. 134 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  error: test failed, to rerun pass `--lib`
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.71s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test mixed_case_hex_parses_to_the_same_key ... FAILED
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... FAILED
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... FAILED
+  test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: test failed, to rerun pass `--test p521_codec`
+
+=== E6 control: the pinned tree again ===
+  mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a   mux.rs blob 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  the pinned blobs are 0c4f5d64599007ab1430218d594e7534c4b8be5a and 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  --- the pinned doc tests ---
+  test result: ok. 7 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.72s
+  --- the six proposed tests ---
+  test a_non_hex_digit_and_a_wrong_length_are_refused ... ok
+  test a_parsed_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test mixed_case_hex_parses_to_the_same_key ... ok
+  test a_parsed_shrincs_key_re_encodes_to_the_bytes_it_came_from ... ok
+  test uppercase_hex_parses_to_the_same_key_as_lowercase ... ok
+  test uppercase_hex_parses_to_the_same_shrincs_key_as_lowercase ... ok
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+################ pass 2 finished 08:21:54Z ################

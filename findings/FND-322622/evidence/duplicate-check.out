@@ -1,0 +1,50 @@
+######## duplicate_check on the claim of THIS record, run 2026-12-29T07:44:31Z
+
+######## Neither P2MR key type's to_bytes is pinned by any test and the P-521 printer can change case with every test passing
+dup: False
+  LEAD-auto-GRV-174547-2 0.304 Does any test exercise a bare P2MR key at each of the first bytes 2, 3 and 4?
+<<<END_UNTRUSTED_4abf48c7f03c288a90eda9599e8546ec
+  LEAD-auto-GRV-145507-1 0.303 Does the node reject a 0xc2 key whose type byte is 0x01 but whose total length is not 49 bytes?
+<<<END_UNTRUSTED_4abf48c7f03c288a90eda9599e8546ec
+  LEAD-auto-GRV-093049-2 0.29 Trace P2MR hybrid P-521 message boundaries
+<<<END_UNTRUSTED_4abf48c7f03c288a90eda9599e8546ec
+  GRV-107143 0.28 Null result: no P2MR test uses a 50-byte type 0x01 key; boundary is pinned only at 48 and 66 bytes
+<<<END_UNTRUSTED_4abf48c7f03c288a90eda9599e8546ec
+  LEAD-auto-GRV-054581-1 0.28 Do the pinned P-521 test vectors cover signature lengths 131 and 133 and a public key of 65 or 67 bytes?
+
+######## The P521Pk Display impl can be written with uppercase hex and all 137 library tests still pass
+dup: False
+  GRV-117891 0.258 Null result: no unit test in src/descriptor/mod.rs asserts the Display text of Error::TrNoScriptCode; all 27 still pass, and the whole library's 150, with that text changed
+<<<END_UNTRUSTED_38c53b915
+  LEAD-auto-GRV-083961-2 0.233 Check p521_ge_set_all_gej when any input point has z == 0 despite infinity == 0
+<<<END_UNTRUSTED_38c53b915652422292177ff503cb0f23
+  LEAD-auto-GRV-084391-2 0.231 Does ctime_tests.c still pass under memcheck with the pk_pub declassify deleted at schnorrsig L76 and L187?
+<<<END_UNTRUSTED_38c53b915652422292177ff503cb0f23
+  GRV-119325 0.227 Nonzero path tests still pass with the final index bytes reversed
+<<<END_UNTRUSTED_38c53b915652422292177ff503cb0f23
+  LEAD-auto-GRV-122940-1 0.227 Do the descriptor tests include a 48-byte and a 66-byte hex key in tr() with the expected error?
+
+######## P521Pk::to_bytes and ShrincsPk::to_bytes can each be given a constant body with the whole suite passing
+dup: False
+  GRV-084280 0.261 Compact P-521 signatures store r and s in two 66-byte fields
+<<<END_UNTRUSTED_af56cd9ccd6d32a77159e81f1b842f16
+  GRV-117464 0.261 The key holds no 32-byte pk_root: it is pk_seed, sl_root and sf_root of 16 bytes each, and Verify compares each computed root with the whole stored 16 bytes
+<<<END_UNTRUSTED_af56cd9ccd6d32a77159e81f1
+  LEAD-auto-GRV-080738-1 0.227 Can the VERIFY suite assert the magnitude after each of the three constant multipliers on a fresh bound?
+<<<END_UNTRUSTED_af56cd9ccd6d32a77159e81f1b842f16
+  TASK-118911 0.227 Question: For n=2^32 and p=32, is the last leaf proof 27 hashes of 32 bytes each with no packet padding?
+  GRV-050671 0.222 PublicKey and ShrincsPk compare the same 48 bytes in order
+<<<END_UNTRUSTED_af56cd9ccd6d32a77159e81f1b842f16
+
+######## No test pins the case the P-521 key printer writes
+dup: False
+  FND-164352 0.308 No build or test pins that the P-521 group order n is odd
+<<<END_UNTRUSTED_fa4b376227fe195eed893ebc7e0b764f
+  LEAD-auto-GRV-051766-2 0.308 Do P-521 test vectors include the x = p boundary string as a negative case?
+<<<END_UNTRUSTED_fa4b376227fe195eed893ebc7e0b764f
+  LEAD-auto-GRV-076503-2 0.3 Is the recoded == 0 case covered by a test?
+<<<END_UNTRUSTED_fa4b376227fe195eed893ebc7e0b764f
+  LEAD-auto-GRV-146351-2 0.3 Go HMAC layout of the P-521 key
+<<<END_UNTRUSTED_fa4b376227fe195eed893ebc7e0b764f
+  FND-018731 0.286 Wallet P-521 test can count the same reference case twice
+

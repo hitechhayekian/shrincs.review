@@ -1,0 +1,186 @@
+######## move 4: the guards of verify_p2mr_commitment, one at a time
+started at 08:47:40Z
+
+################ pass 1 ################
+=== G0 control: the pinned tree ===
+  mr.rs blob now 0c4f5d64599007ab1430218d594e7534c4b8be5a (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  --- this lease's harness on the gate ---
+  test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+=== G1: the lowest-bit check dropped (first & 1 != 1) ===
+  |861:    if branch.is_empty() || branch.len() % 32 != 0 {
+  mr.rs blob now 23e8df43d0bfab8f0d3ffe0caad955bfe7883109 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  --- this lease's harness on the gate ---
+  test every_value_of_the_control_byte ... FAILED
+  test malformed_control_blocks_are_refused ... FAILED
+  test generated_control_blocks ... FAILED
+  test result: FAILED. 7 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G2: the empty-branch check dropped, which is the single-leaf tree the docs name ===
+  |861:    if first & 1 != 1 || branch.len() % 32 != 0 {
+  mr.rs blob now c77f869c6b39b924e0f4f164e8fcf6688eca8235 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  --- this lease's harness on the gate ---
+  test a_single_leaf_tree_is_refused_even_when_its_root_is_the_leaf ... FAILED
+  test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G3: the depth guard dropped (branch.len() / 32 > MR_MAX_DEPTH) ===
+  MR_MAX_DEPTH mentions left: 3
+  mr.rs blob now acaf7d4ba6db3983262ada1fbed791cdf23969a7 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  --- this lease's harness on the gate ---
+  test a_branch_one_past_the_maximum_depth_is_refused_even_when_its_root_matches ... FAILED
+  test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G4: the leaf version no longer checked, Pqc assumed ===
+  |867:    let version = MrLeafVersion::from_consensus(first & 0xfe).unwrap_or(MrLeafVersion::Pqc);
+  mr.rs blob now 2586db4d5d937ad36f95be7ea727d9a12c367d96 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  --- this lease's harness on the gate ---
+  test the_documented_none_conditions ... FAILED
+  test malformed_control_blocks_are_refused ... FAILED
+  test every_value_of_the_control_byte ... FAILED
+  test generated_control_blocks ... FAILED
+  test result: FAILED. 6 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G5: the root compared on its first 16 bytes only ===
+  |873:    if node.as_byte_array()[..16] == script_pubkey.as_bytes()[2..18] {
+  mr.rs blob now 8dedc522bb152a5ecf9d645c2fa8373904c26985 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+  --- this lease's harness on the gate ---
+  test a_root_that_agrees_on_its_first_half_is_refused ... FAILED
+  test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G6 control: the root check inverted, which every suite must notice ===
+  mr.rs blob now 9dcc1cff57dcb366afd1e1087cead4b29d6797e7 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test descriptor::mr::tests::secp256k1_hybrid_psbt_finalize ... FAILED
+  test descriptor::mr::tests::psbt_update_and_finalize ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_descriptor_and_weights ... FAILED
+  test result: FAILED. 134 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+  error: test failed, to rerun pass `--lib`
+  --- this lease's harness on the gate ---
+  test every_value_of_the_control_byte ... FAILED
+  test the_documented_none_conditions ... FAILED
+  test a_root_that_agrees_on_its_first_half_is_refused ... FAILED
+  test the_script_the_commitment_proves_is_not_checked_to_be_a_leaf_template ... FAILED
+  test malformed_control_blocks_are_refused ... FAILED
+  test the_root_recomputed_here_agrees_with_the_function ... FAILED
+  test a_branch_one_past_the_maximum_depth_is_refused_even_when_its_root_matches ... FAILED
+  test generated_control_blocks ... FAILED
+  test every_branch_length_to_one_past_the_maximum ... FAILED
+  test result: FAILED. 1 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G7 control: the pinned tree again ===
+  mr.rs blob now 0c4f5d64599007ab1430218d594e7534c4b8be5a (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  --- this lease's harness on the gate ---
+  test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+################ pass 2 ################
+=== G0 control: the pinned tree ===
+  mr.rs blob now 0c4f5d64599007ab1430218d594e7534c4b8be5a (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  --- this lease's harness on the gate ---
+  test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+=== G1: the lowest-bit check dropped (first & 1 != 1) ===
+  |861:    if branch.is_empty() || branch.len() % 32 != 0 {
+  mr.rs blob now 23e8df43d0bfab8f0d3ffe0caad955bfe7883109 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  --- this lease's harness on the gate ---
+  test every_value_of_the_control_byte ... FAILED
+  test malformed_control_blocks_are_refused ... FAILED
+  test generated_control_blocks ... FAILED
+  test result: FAILED. 7 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G2: the empty-branch check dropped, which is the single-leaf tree the docs name ===
+  |861:    if first & 1 != 1 || branch.len() % 32 != 0 {
+  mr.rs blob now c77f869c6b39b924e0f4f164e8fcf6688eca8235 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  --- this lease's harness on the gate ---
+  test a_single_leaf_tree_is_refused_even_when_its_root_is_the_leaf ... FAILED
+  test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G3: the depth guard dropped (branch.len() / 32 > MR_MAX_DEPTH) ===
+  MR_MAX_DEPTH mentions left: 3
+  mr.rs blob now acaf7d4ba6db3983262ada1fbed791cdf23969a7 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  --- this lease's harness on the gate ---
+  test a_branch_one_past_the_maximum_depth_is_refused_even_when_its_root_matches ... FAILED
+  test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G4: the leaf version no longer checked, Pqc assumed ===
+  |867:    let version = MrLeafVersion::from_consensus(first & 0xfe).unwrap_or(MrLeafVersion::Pqc);
+  mr.rs blob now 2586db4d5d937ad36f95be7ea727d9a12c367d96 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+  --- this lease's harness on the gate ---
+  test malformed_control_blocks_are_refused ... FAILED
+  test the_documented_none_conditions ... FAILED
+  test every_value_of_the_control_byte ... FAILED
+  test generated_control_blocks ... FAILED
+  test result: FAILED. 6 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G5: the root compared on its first 16 bytes only ===
+  |873:    if node.as_byte_array()[..16] == script_pubkey.as_bytes()[2..18] {
+  mr.rs blob now 8dedc522bb152a5ecf9d645c2fa8373904c26985 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  --- this lease's harness on the gate ---
+  test a_root_that_agrees_on_its_first_half_is_refused ... FAILED
+  test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G6 control: the root check inverted, which every suite must notice ===
+  mr.rs blob now 9dcc1cff57dcb366afd1e1087cead4b29d6797e7 (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test descriptor::mr::tests::psbt_update_and_finalize ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_psbt_finalize ... FAILED
+  test descriptor::mr::tests::secp256k1_hybrid_descriptor_and_weights ... FAILED
+  test result: FAILED. 134 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  error: test failed, to rerun pass `--lib`
+  --- this lease's harness on the gate ---
+  test a_root_that_agrees_on_its_first_half_is_refused ... FAILED
+  test every_value_of_the_control_byte ... FAILED
+  test malformed_control_blocks_are_refused ... FAILED
+  test the_root_recomputed_here_agrees_with_the_function ... FAILED
+  test the_script_the_commitment_proves_is_not_checked_to_be_a_leaf_template ... FAILED
+  test the_documented_none_conditions ... FAILED
+  test a_branch_one_past_the_maximum_depth_is_refused_even_when_its_root_matches ... FAILED
+  test generated_control_blocks ... FAILED
+  test every_branch_length_to_one_past_the_maximum ... FAILED
+  test result: FAILED. 1 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  error: test failed, to rerun pass `--test p2mr_commitment`
+
+=== G7 control: the pinned tree again ===
+  mr.rs blob now 0c4f5d64599007ab1430218d594e7534c4b8be5a (pinned 0c4f5d64599007ab1430218d594e7534c4b8be5a)
+  --- the pinned library suite ---
+  test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  --- this lease's harness on the gate ---
+  test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+finished at 08:51:15Z

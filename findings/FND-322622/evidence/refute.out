@@ -1,0 +1,37 @@
+######## Refute: each accessor deleted outright, not argued about
+ran at 08:27:00Z
+
+--- P521Pk::to_bytes deleted from src/descriptor/mr.rs ---
+  the line that will be deleted:
+    |181:    pub const fn to_bytes(self) -> [u8; P521_PUBLIC_KEY_SIZE] { self.0 }
+  and the lines it must not touch: the sibling as_bytes, and the encoder of the key enum
+  this module defines, which differ from it in signature:
+    as_bytes      |184:    pub const fn as_bytes(&self) -> &[u8; P521_PUBLIC_KEY_SIZE] { &self.0 }
+    MrKey::to_bytes 350:    pub fn to_bytes(&self) -> Vec<u8> {
+  occurrences of 'pub const fn to_bytes' in the file: 1 -> 0
+  the file is now blob e3cfe5e636487032926edd0f37b7d55c27341e02
+  cargo build exit status: 0   (taken before any pipe)
+        Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.20s
+  cargo test exit status: 0   (taken before any pipe)
+    test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+  and that as_bytes survived the deletion:
+    as_bytes definitions still present: 1
+
+--- ShrincsPk::to_bytes deleted from src/descriptor/mux.rs ---
+  the line that will be deleted:
+    |99:    pub const fn to_bytes(self) -> [u8; SHRINCS_PUBLIC_KEY_SIZE] { self.0 }
+  and the lines it must not touch: the sibling as_bytes, and the encoder of the key enum
+  this module defines, which differ from it in signature:
+    as_bytes      |102:    pub const fn as_bytes(&self) -> &[u8; SHRINCS_PUBLIC_KEY_SIZE] { &self.0 }
+    MuxKey::to_bytes 205:    pub fn to_bytes(&self) -> Vec<u8> {
+  occurrences of 'pub const fn to_bytes' in the file: 1 -> 0
+  the file is now blob 24b8b5fda4046fc9c0e31a01156e2e010aa44e19
+  cargo build exit status: 0   (taken before any pipe)
+        Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.12s
+  cargo test exit status: 0   (taken before any pipe)
+    test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+  and that as_bytes survived the deletion:
+    as_bytes definitions still present: 1
+
+A package that builds and passes its whole library suite with a public accessor deleted has
+no caller for it anywhere in itself, which is what this record claims.

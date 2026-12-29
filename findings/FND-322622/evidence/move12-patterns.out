@@ -1,0 +1,195 @@
+######## move 12: the patterns, in src/descriptor/mr.rs src/descriptor/mux.rs src/psbt/finalizer.rs src/psbt/mod.rs
+ran at 07:16:01Z
+
+--- 1. a length or count kept in one byte, which can pass 255 ---
+  (each hit is read below)
+
+--- 2. an index or offset taken from parsed input ---
+  src/descriptor/mr.rs:157:    for (i, pair) in b.chunks(2).enumerate() {
+  src/descriptor/mr.rs:386:                    let (p521, secp) = bytes.split_at(P521_PUBLIC_KEY_SIZE);
+  src/descriptor/mr.rs:395:                let (ty, data) = bytes.split_first()?;
+  src/descriptor/mr.rs:401:                        let (shrincs, p521) = data.split_at(SHRINCS_PUBLIC_KEY_SIZE);
+  src/descriptor/mr.rs:413:                        let (shrincs, rest) = data.split_at(SHRINCS_PUBLIC_KEY_SIZE);
+  src/descriptor/mr.rs:414:                        let (p521, secp) = rest.split_at(P521_PUBLIC_KEY_SIZE);
+  src/descriptor/mr.rs:860:    let (first, branch) = control_block.split_first()?;
+  src/descriptor/mr.rs:870:    for sibling in branch.chunks(32) {
+  src/descriptor/mr.rs:1299:            for sibling in cb[1..].chunks(32) {
+  src/descriptor/mux.rs:147:        for (i, pair) in b.chunks(2).enumerate() {
+  src/descriptor/mux.rs:220:        let (flag, data) = bytes.split_first()?;
+  src/psbt/finalizer.rs:139:        &non_witness_utxo.output[vout as usize]
+  src/psbt/mod.rs:727:                ret.input[n].witness = witness.clone();
+  src/psbt/mod.rs:730:                ret.input[n].script_sig = script_sig.clone();
+
+--- 3. an empty element counted as a valid one ---
+  src/descriptor/mr.rs:653:                .map(Option::unwrap_or_default)
+  src/descriptor/mr.rs:665:                Instruction::PushBytes(bytes) if !keys.is_empty() => {
+  src/descriptor/mr.rs:676:                Instruction::Op(op) if !keys.is_empty() => {
+  src/descriptor/mr.rs:682:            let expected = if keys.is_empty() {
+  src/descriptor/mr.rs:691:            if instructions.as_script().is_empty() {
+  src/descriptor/mr.rs:814:            expression::Tree { name, args } if !name.is_empty() && args.is_empty() => {
+  src/descriptor/mr.rs:817:            expression::Tree { name, args } if name.is_empty() && args.len() == 2 => {
+  src/descriptor/mr.rs:861:    if first & 1 != 1 || branch.is_empty() || branch.len() % 32 != 0 {
+  src/descriptor/mr.rs:1096:            if rest.is_empty() {
+  src/descriptor/mr.rs:1318:        assert!(script_sig.is_empty());
+  src/descriptor/mr.rs:1377:        assert!(psbt.outputs[0].proprietary.is_empty());
+  src/descriptor/mux.rs:419:                .map(Option::unwrap_or_default)
+  src/descriptor/mux.rs:433:                Instruction::PushBytes(bytes) if !keys.is_empty() => {
+  src/descriptor/mux.rs:444:                Instruction::Op(op) if !keys.is_empty() => {
+  src/descriptor/mux.rs:450:            let expected = if keys.is_empty() {
+  src/descriptor/mux.rs:459:            if instructions.as_script().is_empty() {
+  src/descriptor/mux.rs:837:        assert!(leaf_hashes.is_empty());
+  src/descriptor/mux.rs:865:        assert!(script_sig.is_empty());
+  src/descriptor/mux.rs:886:        assert!(psbt.inputs[0].tap_scripts.is_empty());
+  src/psbt/finalizer.rs:444:    if script_sig.is_empty() {
+  src/psbt/finalizer.rs:456:    if spk.is_p2tr() && script_sig.is_empty() {
+  src/psbt/finalizer.rs:592:        input.final_script_sig = if script_sig.is_empty() {
+  src/psbt/finalizer.rs:597:        input.final_script_witness = if witness.is_empty() {
+  src/psbt/mod.rs:623:        if errors.is_empty() {
+  src/psbt/mod.rs:653:        if errors.is_empty() {
+
+--- 4. a slice indexed by a constant, where a shorter input would panic ---
+  src/descriptor/mr.rs:158:        out[i] = (nibble(pair[0])? << 4) | nibble(pair[1])?;
+  src/descriptor/mr.rs:458:                expression::terminal(&tree.args[0], ShrincsPk::from_str).map(MrKey::Shrincs)
+  src/descriptor/mr.rs:461:                expression::terminal(&tree.args[0], ShrincsPk::from_str)?,
+  src/descriptor/mr.rs:462:                expression::terminal(&tree.args[1], P521Pk::from_str)?,
+  src/descriptor/mr.rs:465:                expression::terminal(&tree.args[0], ShrincsPk::from_str)?,
+  src/descriptor/mr.rs:466:                expression::terminal(&tree.args[1], P521Pk::from_str)?,
+  src/descriptor/mr.rs:467:                expression::terminal(&tree.args[2], parse_secp256k1)?,
+  src/descriptor/mr.rs:469:            ("p521", 1) => expression::terminal(&tree.args[0], P521Pk::from_str).map(MrKey::P521),
+  src/descriptor/mr.rs:471:                expression::terminal(&tree.args[0], P521Pk::from_str)?,
+  src/descriptor/mr.rs:472:                expression::terminal(&tree.args[1], parse_secp256k1)?,
+  src/descriptor/mr.rs:539:            if key.leaf_version() != keys[0].leaf_version() {
+  src/descriptor/mr.rs:558:    pub fn leaf_version(&self) -> MrLeafVersion { self.keys[0].leaf_version() }
+  src/descriptor/mr.rs:716:            ("pk_mr", 1) => Ok(Self::single(MrKey::from_tree(&top.args[0])?)),
+  src/descriptor/mr.rs:718:                let k = expression::terminal(&top.args[0], expression::parse_num)? as usize;
+  src/descriptor/mr.rs:719:                let keys = top.args[1..]
+  src/descriptor/mr.rs:747:            None => write!(f, "pk_mr({})", self.keys[0]),
+  src/descriptor/mr.rs:818:                Ok(MrTree::combine(Self::from_tree(&args[0])?, Self::from_tree(&args[1])?))
+  src/descriptor/mr.rs:843:    bytes.len() == 34 && bytes[0] == 0x52 && bytes[1] == 0x20
+  src/descriptor/mr.rs:873:    if node.as_byte_array()[..] == script_pubkey.as_bytes()[2..] {
+  src/descriptor/mr.rs:1076:            Mr::new(MrTree::from_tree(&top.args[0])?)
+  src/descriptor/mr.rs:1184:        assert_eq!(script.as_bytes()[..2], [49, P2MR_KEY_TYPE_SHRINCS]);
+  src/descriptor/mr.rs:1196:        assert_eq!(script.as_bytes()[..3], [0x4c, 115, P2MR_KEY_TYPE_HYBRID]);
+  src/descriptor/mr.rs:1275:        let root = TapNodeHash::from_node_hashes(h[0], TapNodeHash::from_node_hashes(h[1], h[2]));
+  src/descriptor/mr.rs:1278:        assert_eq!(spk.as_bytes()[..2], [0x52, 0x20]);
+  src/descriptor/mr.rs:1279:        assert_eq!(&spk.as_bytes()[2..], root.as_byte_array());
+  src/descriptor/mr.rs:1296:            assert_eq!(cb[0], info.leaf.leaf_version().control_byte());
+  src/descriptor/mr.rs:1297:            assert_eq!(cb[0] & 1, 1);
+  src/descriptor/mr.rs:1299:            for sibling in cb[1..].chunks(32) {
+  src/descriptor/mr.rs:1305:        assert_eq!(leaves[0].control_block[0], 0xc3);
+  src/descriptor/mr.rs:1306:        assert_eq!(leaves[2].control_block[0], 0xc5);
+  src/descriptor/mr.rs:1316:        let sigs = Sigs(vec![(keys[0], vec![1; 549]), (keys[2], vec![2; 133])]);
+  src/descriptor/mr.rs:1320:        assert_eq!(wit[0], vec![2; 133]);
+  src/descriptor/mr.rs:1321:        assert_eq!(wit[1], leaves[2].script.to_bytes());
+  src/descriptor/mr.rs:1322:        assert_eq!(wit[2], leaves[2].control_block);
+  src/descriptor/mr.rs:1323:        let sigs = Sigs(vec![(keys[0], vec![1; 549])]);
+  src/descriptor/mr.rs:1325:        assert_eq!(wit[1], leaves[0].script.to_bytes());
+  src/descriptor/mr.rs:1361:        psbt.inputs[0].witness_utxo =
+  src/descriptor/mr.rs:1363:        psbt.inputs[0]
+  src/descriptor/mr.rs:1366:        psbt.outputs[0]
+  src/descriptor/mr.rs:1376:        assert_eq!(psbt.inputs[0].proprietary.len(), 2);
+  src/descriptor/mr.rs:1377:        assert!(psbt.outputs[0].proprietary.is_empty());
+  src/descriptor/mr.rs:1380:                psbt.inputs[0].proprietary[&psbt_leaf_script_key(&info.control_block)],
+  src/descriptor/mr.rs:1389:        assert_eq!(verify_p2mr_commitment(&spk, &leaves[0].script, &leaves[1].control_block), None);
+  src/descriptor/mr.rs:1390:        assert_eq!(verify_p2mr_commitment(&spk, &leaves[0].script, &[0xc3]), None);
+  src/descriptor/mr.rs:1397:        let key = leaves[1].leaf.keys()[0];
+  src/descriptor/mr.rs:1398:        psbt.inputs[0]
+  src/descriptor/mr.rs:1400:            .insert(key.psbt_sig_key(&leaves[1].leaf_hash), vec![7; 132]);
+  src/descriptor/mr.rs:1402:        let witness = psbt.inputs[0]
+  src/descriptor/mr.rs:1411:                leaves[1].script.to_bytes(),
+  src/descriptor/mr.rs:1412:                leaves[1].control_block.clone()
+  src/descriptor/mr.rs:1428:        let key = leaf.keys()[0];
+  src/descriptor/mr.rs:1438:        assert_eq!(bytes[0], 0x07);
+  src/descriptor/mr.rs:1441:        assert_eq!(bytes[115..], secp1.serialize());
+  src/descriptor/mr.rs:1445:        assert_eq!(script.as_bytes()[..3], [0x4c, 147, 0x07]);
+  src/descriptor/mr.rs:1457:        let key = leaf.keys()[0];
+  src/descriptor/mr.rs:1468:        assert_eq!(bytes[..66], key.p521().unwrap().as_bytes()[..]);
+  src/descriptor/mr.rs:1469:        assert_eq!(bytes[66..], secp1.serialize());
+  src/descriptor/mr.rs:1472:        assert_eq!(script.as_bytes()[..2], [0x4c, 98]);
+  src/descriptor/mr.rs:1551:            &SECP_1[..62],
+  src/descriptor/mr.rs:1599:        assert!(MrKey::from_bytes(&pqc[..146], MrLeafVersion::Pqc).is_none());
+  src/descriptor/mr.rs:1600:        assert!(MrKey::from_bytes(&[&pqc[..], &[0]].concat(), MrLeafVersion::Pqc).is_none());
+  src/descriptor/mr.rs:1603:        wrong[0] = P2MR_KEY_TYPE_HYBRID;
+  src/descriptor/mr.rs:1605:        assert!(MrKey::from_bytes(&pqc[..115], MrLeafVersion::Pqc).is_none());
+  src/descriptor/mr.rs:1608:            wrong[0] = ty;
+  src/descriptor/mr.rs:1612:        bad[115..].copy_from_slice(&[0xff; 32]);
+  src/descriptor/mr.rs:1615:        let ecc = &pqc[49..];
+  src/descriptor/mr.rs:1622:        assert!(MrKey::from_bytes(&ecc[..97], MrLeafVersion::Ecc).is_none());
+  src/descriptor/mr.rs:1623:        assert!(MrKey::from_bytes(&[ecc, &[0]].concat(), MrLeafVersion::Ecc).is_none());
+  src/descriptor/mr.rs:1624:        assert!(MrKey::from_bytes(&bad[49..], MrLeafVersion::Ecc).is_none());
+  src/descriptor/mr.rs:1651:        assert_eq!(leaves[0].control_block[0], 0xc3);
+  src/descriptor/mr.rs:1652:        assert_eq!(leaves[1].control_block[0], 0xc5);
+  src/descriptor/mr.rs:1653:        assert_eq!(leaves[2].control_block[0], 0xc5);
+  src/descriptor/mr.rs:1682:        assert_eq!(leaves[2].script.len(), multi_script);
+  src/descriptor/mr.rs:1684:            .weight_to_satisfy_with_keys(548, |key| key == &keys[2])
+  src/descriptor/mr.rs:1717:        psbt.inputs[0].witness_utxo =
+  src/descriptor/mr.rs:1719:        psbt.inputs[0]
+  src/descriptor/mr.rs:1727:        assert_eq!(psbt.inputs[0].proprietary.len(), 2);
+  src/descriptor/mr.rs:1731:        let hybrid = leaves[0].leaf.keys()[0];
+  src/descriptor/mr.rs:1732:        let sig_key = hybrid.psbt_sig_key(&leaves[0].leaf_hash);
+  src/descriptor/mr.rs:1735:        pqc.inputs[0]
+  src/descriptor/mr.rs:1739:        let witness = pqc.inputs[0]
+  src/descriptor/mr.rs:1748:                leaves[0].script.to_bytes(),
+  src/descriptor/mr.rs:1749:                leaves[0].control_block.clone()
+  src/descriptor/mr.rs:1755:        let (k1, k2) = (leaves[1].leaf.keys()[0], leaves[1].leaf.keys()[1]);
+  src/descriptor/mr.rs:1756:        assert_eq!(k1.psbt_sig_key(&leaves[1].leaf_hash).key.len(), 98 + 32);
+  src/descriptor/mr.rs:1757:        psbt.inputs[0]
+  src/descriptor/mr.rs:1759:            .insert(k1.psbt_sig_key(&leaves[1].leaf_hash), vec![2; 196]);
+  src/descriptor/mr.rs:1761:        psbt.inputs[0]
+  src/descriptor/mr.rs:1763:            .insert(k2.psbt_sig_key(&leaves[1].leaf_hash), vec![3; 197]);
+  src/descriptor/mr.rs:1765:        let witness = psbt.inputs[0]
+  src/descriptor/mr.rs:1776:                leaves[1].script.to_bytes(),
+  src/descriptor/mr.rs:1777:                leaves[1].control_block.clone()
+  src/descriptor/mux.rs:148:            out[i] = (nibble(pair[0]).ok_or_else(bad)? << 4) | nibble(pair[1]).ok_or_else(bad)?;
+  src/descriptor/mux.rs:494:            expression::terminal(&tree.args[0], ShrincsPk::from_str).map(MuxKey::Shrincs)
+  src/descriptor/mux.rs:504:            ("pk_mux", 1) => Ok(Self::single(Self::key_from_tree(&top.args[0])?)),
+  src/descriptor/mux.rs:506:                let k = expression::terminal(&top.args[0], expression::parse_num)? as usize;
+  src/descriptor/mux.rs:507:                let keys = top.args[1..]
+  src/descriptor/mux.rs:535:            None => write!(f, "pk_mux({})", self.keys[0]),
+  src/descriptor/mux.rs:550:            None => write!(f, "pk_mux({:?})", self.keys[0]),
+  src/descriptor/mux.rs:593:        assert_eq!(script.as_bytes()[0], 49);
+  src/descriptor/mux.rs:594:        assert_eq!(script.as_bytes()[1], MUX_FLAG_SHRINCS);
+  src/descriptor/mux.rs:596:        assert_eq!(script.as_bytes()[50], OP_CHECKSIG.to_u8());
+  src/descriptor/mux.rs:604:        assert_eq!(script.as_bytes()[..2], [33, MUX_FLAG_BIP340]);
+  src/descriptor/mux.rs:652:        bytes[1] = 0x03;
+  src/descriptor/mux.rs:674:        assert_eq!(leaves[0].1.leaf_version(), taproot::LeafVersion::TapScript);
+  src/descriptor/mux.rs:675:        let mux = leaves[1].1.as_mux().unwrap();
+  src/descriptor/mux.rs:681:            .add_leaf(1, leaves[0].1.encode())
+  src/descriptor/mux.rs:690:            .add_leaf(1, leaves[0].1.encode())
+  src/descriptor/mux.rs:817:        psbt.inputs[0].witness_utxo =
+  src/descriptor/mux.rs:819:        psbt.inputs[0]
+  src/descriptor/mux.rs:823:        let input = &psbt.inputs[0];
+  src/descriptor/mux.rs:852:        psbt.inputs[0]
+  src/descriptor/mux.rs:855:        psbt.inputs[0]
+  src/descriptor/mux.rs:861:        assert_eq!(&key.key[48..], leaf_hash.as_byte_array());
+  src/descriptor/mux.rs:867:        assert_eq!(witness[0], pq_sig);
+  src/descriptor/mux.rs:868:        assert_eq!(witness[1], vec![1u8; 64]);
+  src/descriptor/mux.rs:869:        assert_eq!(witness[2], mux_script.to_bytes());
+  src/descriptor/mux.rs:870:        let control = taproot::ControlBlock::decode(&witness[3]).unwrap();
+  src/descriptor/mux.rs:884:        let final_witness = psbt.inputs[0].final_script_witness.clone().unwrap();
+  src/descriptor/mux.rs:886:        assert!(psbt.inputs[0].tap_scripts.is_empty());
+  src/psbt/finalizer.rs:365:    let output_key = XOnlyPublicKey::from_slice(&spk.as_bytes()[2..]).ok()?;
+  src/psbt/finalizer.rs:635:        psbt.inputs[0].final_script_witness = Some(Witness::from_slice(&[vec![1]]));
+  src/psbt/finalizer.rs:637:        let expected_input = psbt.inputs[0].clone();
+  src/psbt/finalizer.rs:642:        assert_eq!(psbt.inputs[0], expected_input);
+  src/psbt/mod.rs:1685:        psbt.inputs[0].witness_utxo = Some(non_witness_utxo.output[0].clone());
+  src/psbt/mod.rs:1691:        psbt.inputs[0].non_witness_utxo = Some(non_witness_utxo.clone());
+  src/psbt/mod.rs:1698:        psbt.inputs[0].non_witness_utxo = Some(non_witness_utxo);
+  src/psbt/mod.rs:1704:        psbt.inputs[0].non_witness_utxo = None;
+  src/psbt/mod.rs:1705:        psbt.inputs[0].witness_utxo.as_mut().unwrap().script_pubkey = ScriptBuf::default();
+  src/psbt/mod.rs:1742:        psbt.unsigned_tx.output[0].script_pubkey = ScriptBuf::default();
+
+--- 5. arithmetic that can wrap or overflow on a length ---
+  src/descriptor/mr.rs:861:    if first & 1 != 1 || branch.is_empty() || branch.len() % 32 != 0 {
+  src/descriptor/mr.rs:864:    if branch.len() / 32 > MR_MAX_DEPTH {
+  src/descriptor/mr.rs:943:                let mut control_block = Vec::with_capacity(1 + 32 * branch.len());
+  src/descriptor/mr.rs:1295:            assert_eq!(cb.len(), 1 + 32 * info.depth);
+  src/descriptor/mr.rs:1733:        assert_eq!(sig_key.key.len(), 147 + 32);
+  src/descriptor/mr.rs:1756:        assert_eq!(k1.psbt_sig_key(&leaves[1].leaf_hash).key.len(), 98 + 32);
+  src/descriptor/mux.rs:107:        let mut key = Vec::with_capacity(SHRINCS_PUBLIC_KEY_SIZE + 32);
+  src/descriptor/mux.rs:175:            MuxKey::Schnorr(..) => 1 + 32,
+
+--- 6. every public function of the gate's module that takes untrusted bytes ---
+  src/descriptor/mr.rs:841:pub fn is_p2mr(script_pubkey: &Script) -> bool {
+  src/descriptor/mr.rs:881:pub fn psbt_leaf_script_key(control_block: &[u8]) -> bitcoin::psbt::raw::ProprietaryKey {
+exit=0

@@ -1,0 +1,26 @@
+######## move 9: the inputs that reach the root comparison, enumerated and taken to their boundaries
+ran at 08:25:52Z against mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a
+
+ --> Cargo.toml:6:12
+running 1 test
+  the real root     43d0cbe6315fc8c361b7acb080a27b870c96895faf768fa36e6b42eb5568bf86
+  a root agreeing on its first 16 bytes 43d0cbe6315fc8c361b7acb080a27b870d96895faf768fa36e6b42eb5568bf86
+RESULT the whole root is compared, not a prefix of it
+test a_root_that_agrees_on_its_first_half_is_refused ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+ --> Cargo.toml:6:12
+running 1 test
+  a one-leaf output committing to the leaf hash itself, control block 1 byte
+RESULT the empty branch is refused even against the output it would prove
+test a_single_leaf_tree_is_refused_even_when_its_root_is_the_leaf ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+ --> Cargo.toml:6:12
+running 1 test
+  a branch of 129 siblings, control block 4129 bytes, against the output it commits to
+  and a branch of 128 siblings, control block 4097 bytes: accepted
+RESULT the depth guard refuses 129 siblings and allows 128
+test a_branch_one_past_the_maximum_depth_is_refused_even_when_its_root_matches ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+

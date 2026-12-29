@@ -1,0 +1,74 @@
+######## the port list, against mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a
+ran at 08:51:52Z
+
+=== FND-050386, bdk-hashcover MrLeaf::satisfy picks short corrupt entries over valid signatures ===
+  the same two functions are in this pin: lookup_mr_sig at src/psbt/mod.rs:283 and
+  MrLeaf::satisfy at src/descriptor/mr.rs:624. Run against this pin in
+  /work/repro/port-050386.out: the defect HOLDS here, and is already on the record for this
+  pin as FND-261875 and FND-001018, so nothing is filed for it.
+
+=== FND-160715 and FND-274838, run here ===
+ --> Cargo.toml:6:12
+     Locking 36 packages to highest compatible versions
+running 2 tests
+  the leaf versions this crate can emit: Pqc 0xc2, Ecc 0xc4
+  is 0xc0 one of them: false
+RESULT this crate neither emits nor accepts a 0xc0 leaf version, so that defect cannot arise from it
+test fnd_274838_which_leaf_versions_this_crate_emits ... ok
+  the same key twice                 parses; sanity_check: refused, Miniscript contains repeated pubkeys or pubkeyhashes
+  the same key under two origins     parses; sanity_check: accepted
+RESULT recorded above; this is src/miniscript/analyzable.rs, another target of this pin
+test fnd_160715_has_repeated_keys_on_origins_and_parity ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+=== FND-050113, bdk-hashcover P2MR PSBT signers honor any sighash type ===
+  the subject is a signer. This crate has none: grep for its functions finds nothing.
+  (nothing above) It also never chooses a sighash type. Every mention of sighash_type in
+  the whole of src/, nothing cut:
+    src/miniscript/mod.rs:1290:                    sighash_type: bitcoin::sighash::TapSighashType::Default,
+    src/miniscript/mod.rs:1421:                        sighash_type: bitcoin::sighash::TapSighashType::Default,
+    src/psbt/mod.rs:409:        let target_ecdsa_sighash_ty = match input.sighash_type {
+    src/psbt/mod.rs:416:            let flag = sighash::EcdsaSighashType::from_standard(ecdsa_sig.sighash_type as u32)
+    src/psbt/mod.rs:849:                .sighash_type
+    src/psbt/mod.rs:850:                .map(|sighash_type| sighash_type.taproot_hash_ty())
+    src/psbt/mod.rs:867:                .sighash_type
+    src/psbt/mod.rs:868:                .map(|sighash_type| sighash_type.ecdsa_hash_ty())
+    src/interpreter/mod.rs:221:                    let sighash_u32 = ecdsa_sig.sighash_type.to_u32();
+    src/interpreter/mod.rs:235:                        ecdsa_sig.sighash_type,
+    src/interpreter/mod.rs:254:                        schnorr_sig.sighash_type,
+    src/interpreter/mod.rs:269:                        schnorr_sig.sighash_type,
+    src/interpreter/mod.rs:1096:                sighash_type: bitcoin::sighash::EcdsaSighashType::All,
+    src/interpreter/mod.rs:1109:                sighash_type: bitcoin::sighash::TapSighashType::Default,
+    src/plan.rs:1184:            sighash_type: bitcoin::sighash::EcdsaSighashType::All,
+    src/plan.rs:1225:            sighash_type: bitcoin::sighash::EcdsaSighashType::All,
+    src/policy/compiler.rs:157:                SigType::Schnorr => 1.0 /* <var_int> */ + 64.0 /* sig */ + 1.0, /* <sighash_type> */
+    src/policy/compiler.rs:1401:            sighash_type: bitcoin::sighash::EcdsaSighashType::All,
+    src/descriptor/mux.rs:762:            sighash_type: bitcoin::TapSighashType::Default,
+    src/descriptor/mod.rs:1337:                        sighash_type: bitcoin::sighash::EcdsaSighashType::All,
+    src/descriptor/mod.rs:1603:                bitcoin::ecdsa::Signature { signature: sig_a, sighash_type: EcdsaSighashType::All },
+    src/descriptor/mod.rs:1607:                bitcoin::ecdsa::Signature { signature: sig_b, sighash_type: EcdsaSighashType::All },
+  Read in place, those fall into three groups and none of them is a signer choosing a type:
+    - src/psbt/mod.rs:409-416, :849-850, :867-868 and src/interpreter/mod.rs:221-269 read the
+      type a signature or the PSBT input already carries and compare against it;
+    - src/plan.rs:1184, :1225 and src/policy/compiler.rs:157 are placeholders and a weight
+      estimate, which never reach a signature that is produced;
+    - the rest, src/miniscript/mod.rs:1290, :1421, src/interpreter/mod.rs:1096, :1109,
+      src/descriptor/mux.rs:762, src/descriptor/mod.rs:1337, :1603, :1607 and
+      src/policy/compiler.rs:1401, are test fixtures building a signature with All or Default.
+  So this crate carries no code that signs, and so none that chooses the type it signs under,
+  which is what FND-050113 is about; what it does with a type the PSBT already declares is a
+  different question and is not what that record reports.
+  so there is nothing of that defect to find in this pin's code.
+
+=== FND-003257, the state management guide gives no rule for multi-round signing ===
+  the subject is documentation of the protocol, not this crate. Every .md file in the pinned
+  tree, so that a reader can see there is no state-management guide among them:
+    ./.github/workflows/README.md
+    ./CHANGELOG.md
+    ./README.md
+    ./doc/compiler.md
+    ./doc/resource_limitations.md
+    ./doc/security_report_2022_04_20.md
+    ./embedded/README.md
+    ./fuzz/README.md
+  so the defect cannot be present in this pin's code.

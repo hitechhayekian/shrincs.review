@@ -1,0 +1,13 @@
+this check ran at 07:35:39Z
+files the pinned commit lists: 113
+files whose blob hash equals the pinned one: 113
+files that differ or are missing: 0
+
+the files this lead is about, by blob:
+  src/descriptor/mr.rs         0c4f5d64599007ab1430218d594e7534c4b8be5a
+  src/descriptor/mux.rs        30c328b506f74a5de3cf6f6a0468747a2bf729ad
+  src/psbt/mod.rs              9f57a3dc1693fd8447c52ba7198b9eb49b76bd27
+  src/psbt/finalizer.rs        09a92efde269cf0e2e97b9d30bd95602b57f3bac
+
+anything here the pinned commit does not list:
+     (nothing above means the tree is exactly the pinned one)

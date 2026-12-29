@@ -1,0 +1,14 @@
+######## move 3: the four refusals the gate's documentation promises
+ran at 08:25:52Z against mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a
+
+ --> Cargo.toml:6:12
+running 1 test
+  a 34-byte script whose first byte is OP_1 rather than OP_2: refused
+  an empty script_pubkey: refused, and no panic on its missing bytes
+  the control block of a single-leaf tree, an empty branch: refused
+  leaf version 0xc0: refused
+  the control block of this tree against another tree's output: refused
+RESULT each of the four documented refusals happens, and the honest spend still verifies
+test the_documented_none_conditions ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+

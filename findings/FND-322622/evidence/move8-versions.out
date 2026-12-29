@@ -1,0 +1,23 @@
+######## move 8, supporting: is there a later version of src/descriptor/mr.rs?
+Produced from a clone of the fork's repository rather than in the container, because the
+container holds the pinned tree without its history.
+ran at 2026-12-29T08:24:26Z
+
+branches of the fork: origin/base/miniscript-12.3.8 origin/master origin/p2mr origin/test-ci/p2mr 
+
+refs that contain the pinned commit 5365f5e14b8cd98ed564e226441faf93ed03565c, and the blob of that file on each:
+  0c4f5d64599007ab1430218d594e7534c4b8be5a  origin/p2mr  (tip 5365f5e)
+  0c4f5d64599007ab1430218d594e7534c4b8be5a  origin/test-ci/p2mr  (tip 5365f5e)
+
+the pinned blob is 0c4f5d64599007ab1430218d594e7534c4b8be5a
+and the pinned blob of src/descriptor/mux.rs is 30c328b506f74a5de3cf6f6a0468747a2bf729ad
+
+commits on p2mr after the pin: 0
+commits on test-ci/p2mr after the pin: 0
+is the pin the tip of p2mr: yes
+
+every commit that has ever touched that file, newest first (2 in all):
+  e3bb216 2026-12-09 descriptor: add secp256k1 hybrid keys to mr()
+  bc40e3c 2026-12-08 descriptor: add mr(), Pay-to-Merkle-Root with SHRINCS and P-521 keys
+
+so there is no later version of this file to build, and no later fix to point at a defect here.

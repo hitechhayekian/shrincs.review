@@ -1,0 +1,99 @@
+######## Variants: the same shape looked for across both key modules
+ran at 08:51:52Z against mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a
+
+--- every public const accessor of the two key types ---
+  accessor                 kind    method  assoc   files that hold either form
+  P521Pk::to_bytes         const   46      0       src/lib.rs src/miniscript/iter.rs src/miniscript/satisfy.rs src/psbt/finalizer.rs src/interpreter/inner.rs src/interpreter/mod.rs src/policy/compiler.rs src/descriptor/segwitv0.rs src/descriptor/mux.rs src/descriptor/mr.rs src/descriptor/mod.rs 
+  P521Pk::as_bytes         const   89      0       src/miniscript/lex.rs src/psbt/finalizer.rs src/interpreter/stack.rs src/interpreter/inner.rs src/expression/mod.rs src/descriptor/checksum.rs src/descriptor/tr.rs src/descriptor/sh.rs src/descriptor/mux.rs src/descriptor/mr.rs src/descriptor/key.rs src/descriptor/mod.rs 
+  P521Pk::from_bytes       const   0       0       
+  P521Pk::from_slice       fn      0       4       src/descriptor/mr.rs 
+  ShrincsPk::to_bytes      const   46      0       src/lib.rs src/miniscript/iter.rs src/miniscript/satisfy.rs src/psbt/finalizer.rs src/interpreter/inner.rs src/interpreter/mod.rs src/policy/compiler.rs src/descriptor/segwitv0.rs src/descriptor/mux.rs src/descriptor/mr.rs src/descriptor/mod.rs 
+  ShrincsPk::as_bytes      const   89      0       src/miniscript/lex.rs src/psbt/finalizer.rs src/interpreter/stack.rs src/interpreter/inner.rs src/expression/mod.rs src/descriptor/checksum.rs src/descriptor/tr.rs src/descriptor/sh.rs src/descriptor/mux.rs src/descriptor/mr.rs src/descriptor/key.rs src/descriptor/mod.rs 
+  ShrincsPk::from_bytes    const   0       0       
+  ShrincsPk::from_slice    fn      0       4       src/descriptor/mux.rs src/descriptor/mr.rs 
+  The method column counts calls of the name on any value, not only on this type, so it is
+  an upper bound; the receivers were resolved by hand in /work/repro/reach.out, where no
+  call of .to_bytes() in the package turns out to have a P521Pk or a ShrincsPk receiver.
+  What the table shows is the associated column: both to_bytes rows are at zero there, while
+  from_slice, which is reached through Self::from_slice inside its own module, is not. The
+  method column is not zero for to_bytes, because .to_bytes( is a common name in this
+  package; what matters is that none of those receivers is a P521Pk or a ShrincsPk, which is
+  resolved call by call in /work/repro/reach.out and shown there by deleting both functions.
+
+--- the fixture helper that reaches the P-521 printer ---
+  |
+  |    fn shrincs(tag: u8) -> String { format!("{:02x}", tag).repeat(48) }
+  |    fn p521(tag: u8) -> String { format!("00{}", format!("{:02x}", tag).repeat(65)) }
+  |
+  |    // The x coordinates of G, 2G and 3G: valid x-only secp256k1 keys.
+
+--- every call of it in the test module (src/descriptor/mr.rs:1147 onwards), none cut ---
+  mr.rs:1189:         let s = format!("pk_mr(hybrid({},{}))", shrincs(1), p521(2));
+  mr.rs:1200:         let s = format!("pk_mr(p521({}))", p521(3));
+  mr.rs:1215:             p521(6),
+  mr.rs:1238:         MrLeaf::from_str(&format!("multi_mr(1,shrincs({}),p521({}))", shrincs(1), p521(2)))
+  mr.rs:1254:             p521(3),
+  mr.rs:1255:             p521(4)
+  mr.rs:1350:         let s = format!("mr({{pk_mr(shrincs({})),pk_mr(p521({}))}})", shrincs(1), p521(2));
+  mr.rs:1424:         let s = format!("pk_mr(hybrid({},{},{}))", shrincs(1), p521(2), SECP_1);
+  mr.rs:1434:         assert_eq!(key.p521().unwrap().to_string(), p521(2));
+  mr.rs:1453:         let s = format!("pk_mr(p521({},{}))", p521(3), SECP_1);
+  mr.rs:1464:         assert_eq!(key.p521().unwrap().to_string(), p521(3));
+  mr.rs:1480:             MrKey::from_tree(&expression::Tree::from_str(&format!("p521({})", p521(3))).unwrap())
+  mr.rs:1486:             &expression::Tree::from_str(&format!("hybrid({},{})", shrincs(1), p521(3))).unwrap(),
+  mr.rs:1498:             p521(6),
+  mr.rs:1500:             p521(8),
+  mr.rs:1503:             p521(8),
+  mr.rs:1516:             p521(1),
+  mr.rs:1517:             p521(2),
+  mr.rs:1519:             p521(3),
+  mr.rs:1530:         MrLeaf::from_str(&format!("multi_mr(1,p521({0}),p521({0},{1}))", p521(1), SECP_1)).unwrap();
+  mr.rs:1542:             p521(2),
+  mr.rs:1547:         MrLeaf::from_str(&format!("pk_mr(p521({},{},{}))", p521(2), SECP_1, SECP_2)).unwrap_err();
+  mr.rs:1556:             MrLeaf::from_str(&format!("pk_mr(hybrid({},{},{}))", shrincs(1), p521(2), bad))
+  mr.rs:1558:             MrLeaf::from_str(&format!("pk_mr(p521({},{}))", p521(2), bad)).unwrap_err();
+  mr.rs:1562:         MrLeaf::from_str(&format!("pk_mr(hybrid({},{},{}))", "ab".repeat(47), p521(2), SECP_1))
+  mr.rs:1568:             p521(2),
+  mr.rs:1570:             p521(3),
+  mr.rs:1577:             p521(3),
+  mr.rs:1584:             p521(2),
+  mr.rs:1586:             p521(3)
+  mr.rs:1589:         MrLeaf::from_str(&format!("multi_mr(1,p521({0},{1}),p521({0},{1}))", p521(1), SECP_1))
+  mr.rs:1633:             p521(2),
+  mr.rs:1635:             p521(3),
+  mr.rs:1637:             p521(4),
+  mr.rs:1638:             p521(5),
+  mr.rs:1700:             p521(2),
+  mr.rs:1702:             p521(3),
+  mr.rs:1704:             p521(4),
+
+--- the distinct tags those calls use ---
+p521(1) p521(2) p521(3) p521(4) p521(5) p521(6) p521(8) 
+  and the hex of each tag, which is what the printer writes:
+  tag 1   -> 01
+  tag 2   -> 02
+  tag 3   -> 03
+  tag 4   -> 04
+  tag 5   -> 05
+  tag 6   -> 06
+  tag 8   -> 08
+  none of those two-digit strings holds a letter of a to f, which is why a printer
+  rewritten to write A to F is invisible to every test that compares its output.
+
+--- the four p521(132) rows in this file are NOT calls of that helper ---
+  |27://! | `hybrid(S,P)` | PQC | `03 S P` (115 bytes) | `p521(132) shrincs ht` |
+  |28://! | `hybrid(S,P,X)` | PQC | `07 S P X` (147 bytes) | `secp(64) p521(132) shrincs ht` |
+  |29://! | `p521(P)` | ECC | `P` (66 bytes) | `p521(132) [ht]` |
+  |30://! | `p521(P,X)` | ECC | `P X` (98 bytes) | `secp(64) p521(132) [ht]` |
+  those are src/descriptor/mr.rs:27-30, the module's documentation table, where p521(132)
+  names a 132-byte signature. They are listed here so that a reader grepping the file
+  does not mistake them for fixtures.
+
+--- the SHRINCS fixture, for contrast ---
+  |580:    fn shrincs(tag: u8) -> String { format!("{:02x}", tag).repeat(48) }
+  |581-
+  |582-    fn xonly(s: &str) -> XOnlyPublicKey { XOnlyPublicKey::from_str(s).unwrap() }
+  |583-
+  |586:        let s = format!("pk_mux(shrincs({}))", shrincs(0xab));
+  0xab holds the letters a and b, so that printer's case is pinned by the two tests which
+  compare its text; the contrast is measured in /work/repro/lead-0061.out.

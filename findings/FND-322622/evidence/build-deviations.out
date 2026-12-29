@@ -1,0 +1,19 @@
+######## the two deviations this offline build makes from the pinned manifest
+ran at 08:51:52Z
+
+--- what the pinned manifest says ---
+  pinned Cargo.toml:32:serde_test = "1.0.147"
+  pinned Cargo.toml:69:members = ["bitcoind-tests", "fuzz"]
+
+--- what this build uses ---
+  68:members = []
+  (no serde_test line above means the dev-dependency is gone)
+
+--- where serde_test is used, which is one test module behind a feature ---
+  /work/pin/src/descriptor/key.rs:1175:    use serde_test::{assert_tokens, Token};
+
+--- and that the two dropped members cannot hold a caller of either accessor ---
+  P521Pk in bitcoind-tests/ and fuzz/: 0 occurrences
+  ShrincsPk in bitcoind-tests/ and fuzz/: 0 occurrences
+  to_bytes in bitcoind-tests/ and fuzz/: 0 occurrences
+  so dropping them removes no reader of the three members this record is about.

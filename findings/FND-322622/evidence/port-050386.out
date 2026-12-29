@@ -1,0 +1,68 @@
+################ pass 1, 08:26:16Z ################
+mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a, psbt/mod.rs blob 9f57a3dc1693fd8447c52ba7198b9eb49b76bd27
+warning: `package.homepage` is redundant with `package.repository`
+ --> Cargo.toml:6:12
+  |
+6 | homepage = "https://github.com/rust-bitcoin/rust-miniscript/"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 | repository = "https://github.com/rust-bitcoin/rust-miniscript/"
+  |              --------------------------------------------------
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `miniscript` (manifest) generated 1 warning
+     Locking 36 packages to highest compatible versions
+running 5 tests
+  a 548-byte signature and one 1-byte entry: 4 items, sizes [1, 0, 104, 33], proprietary entries left 0
+RESULT a one-byte entry displaces it as well
+  a 5777-byte and a 548-byte signature: 4 items, sizes [548, 0, 104, 33], proprietary entries left 0
+RESULT the shorter of two real signatures is used, as the documentation says
+  control, one 548-byte signature: 4 items, sizes [0, 548, 104, 33], proprietary entries left 0
+  a 548-byte signature and one empty entry (proprietary entries before: 4): 4 items, sizes [0, 0, 104, 33], proprietary entries left 0
+RESULT the real signature is spent when nothing shorter is offered
+  the real signature is in the witness: false; the PSBT still holds it: false
+RESULT the empty entry displaced the 548-byte signature and the input still finalized
+  proprietary value sizes before finalization: [104, 68, 548, 0]
+  proprietary value sizes after finalization:  []
+  final witness: [0, 0, 104, 33]
+RESULT after finalization the PSBT holds 0 proprietary entries and the 548-byte signature is gone
+test a_one_byte_entry_displaces_the_real_signature_too ... ok
+test the_shorter_of_two_real_signatures_is_used_which_is_the_documented_intent ... ok
+test a_real_signature_alone_is_used ... ok
+test a_zero_byte_entry_displaces_the_real_signature ... ok
+test what_finalization_leaves_behind ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+################ pass 2, 08:26:22Z ################
+mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a, psbt/mod.rs blob 9f57a3dc1693fd8447c52ba7198b9eb49b76bd27
+warning: `package.homepage` is redundant with `package.repository`
+ --> Cargo.toml:6:12
+  |
+6 | homepage = "https://github.com/rust-bitcoin/rust-miniscript/"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 | repository = "https://github.com/rust-bitcoin/rust-miniscript/"
+  |              --------------------------------------------------
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `miniscript` (manifest) generated 1 warning
+     Locking 36 packages to highest compatible versions
+running 5 tests
+  proprietary value sizes before finalization: [104, 68, 548, 0]
+  proprietary value sizes after finalization:  []
+  final witness: [0, 0, 104, 33]
+RESULT after finalization the PSBT holds 0 proprietary entries and the 548-byte signature is gone
+  control, one 548-byte signature: 4 items, sizes [0, 548, 104, 33], proprietary entries left 0
+  a 548-byte signature and one 1-byte entry: 4 items, sizes [1, 0, 104, 33], proprietary entries left 0
+  a 5777-byte and a 548-byte signature: 4 items, sizes [548, 0, 104, 33], proprietary entries left 0
+RESULT a one-byte entry displaces it as well
+RESULT the shorter of two real signatures is used, as the documentation says
+  a 548-byte signature and one empty entry (proprietary entries before: 4): 4 items, sizes [0, 0, 104, 33], proprietary entries left 0
+RESULT the real signature is spent when nothing shorter is offered
+  the real signature is in the witness: false; the PSBT still holds it: false
+RESULT the empty entry displaced the 548-byte signature and the input still finalized
+test what_finalization_leaves_behind ... ok
+test a_one_byte_entry_displaces_the_real_signature_too ... ok
+test the_shorter_of_two_real_signatures_is_used_which_is_the_documented_intent ... ok
+test a_real_signature_alone_is_used ... ok
+test a_zero_byte_entry_displaces_the_real_signature ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

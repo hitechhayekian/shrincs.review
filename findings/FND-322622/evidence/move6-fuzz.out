@@ -1,0 +1,9 @@
+######## move 6: 1200 generated control blocks
+ran at 08:25:52Z against mr.rs blob 0c4f5d64599007ab1430218d594e7534c4b8be5a
+
+ --> Cargo.toml:6:12
+running 1 test
+RESULT generated control blocks: 1200, accepted: 0
+test generated_control_blocks ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.01s
+
