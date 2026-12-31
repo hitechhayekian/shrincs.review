@@ -1,0 +1,16 @@
+docstring of p2mr_output_script names the shape: True
+[A, [B, C]]: leaves whose witness is accepted: 3 of 3
+[[A, B], C]: leaves whose witness is accepted: 3 of 3
+guarded copy: the two lines below are inserted before "left, left_h = ..." in taproot_tree_helper, nothing else is changed
+    if len(script_tree) != 2:
+        raise ValueError("a branch must have exactly two elements")
+  [A, B, C]        pinned: returns an output  guarded: ValueError: a branch must have exactly two elements
+  [A, B, C, D]     pinned: returns an output  guarded: ValueError: a branch must have exactly two elements
+  [[A, B, C], D]   pinned: returns an output  guarded: ValueError: a branch must have exactly two elements
+  [A, [B, C, D]]   pinned: returns an output  guarded: ValueError: a branch must have exactly two elements
+  [A, B, [C, D]]   pinned: returns an output  guarded: ValueError: a branch must have exactly two elements
+  [A]              pinned: IndexError         guarded: ValueError: a branch must have exactly two elements
+  []               pinned: IndexError         guarded: ValueError: a branch must have exactly two elements
+2000 random binary trees (seed 3): same output with and without the guard: 2000; leaves: 24575, each with the same witness, accepted by the rules: 24575
+BIP 360 reference p2mr.py, compute_merkle_root on [A, B, C]: ValueError: expected binary branch, got 3 children; on [A, B] it gives the same root as p2mr_output_script: True
+RESULT: documented_shape_commits_all_leaves=yes guard_refuses=7/7 guard_changes_valid_trees=0/2000 bip360_reference_refuses=yes mismatches=0 -> defect_absent_in_controls=yes

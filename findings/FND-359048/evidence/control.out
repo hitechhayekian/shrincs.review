@@ -1,0 +1,8 @@
+defined key types from the subsets of {0x01, 0x02, 0x40}: 0x01 0x02 0x03 0x40 0x41 0x42 0x43 -> 7
+unknown key types: 256 - 7 = 249 (0x00 is one of them)
+model.is_defined agrees with the subset construction on 256 of 256 values
+3000 random BIP340 public keys (seed 165720): first byte is an unknown key type for 2924 (97.47%), a defined one for 76 (2.53%)
+  expected for a uniform first byte: 97.27% and 2.73%
+  keys per defined first byte: {'0x01': 12, '0x02': 8, '0x03': 13, '0x40': 11, '0x41': 12, '0x42': 9, '0x43': 11}
+  distinct first bytes seen: 256
+RESULT: defined=7 unknown=249 model_agrees=256/256 real_keys_unknown=2924/3000; control_agrees_with_repro=yes

@@ -1,0 +1,15 @@
+source: /work/src/run1/bip-waystone.md
+leaves A, B, C, D: (0xc2, <0x01 || key> OP_CHECKSIG) with four different keys
+p2mr_output_script([A, B, C]) = 52208c57414fb312aaeeb5ee2fb29a158119c6fe995b5663ffad1adf66d5eda74ee8
+p2mr_output_script([A, B])    = 52208c57414fb312aaeeb5ee2fb29a158119c6fe995b5663ffad1adf66d5eda74ee8
+the two are equal: True; exceptions raised: 0; warnings: 0
+the two binary trees over A, B, C give other outputs: True
+leaves the helper lists for [A, B, C]: 2 (A: True, B: True, C: False)
+p2mr_sign_script([A, B, C], 0, ...) -> witness for A: proof accepted, script would run
+p2mr_sign_script([A, B, C], 1, ...) -> witness for B: proof accepted, script would run
+p2mr_sign_script([A, B, C], 2, ...) -> IndexError: list index out of range
+control blocks for C built from the leaf and branch hashes of A, B, C, 0 to 2 levels: 43 tried, 0 accepted
+flat lists of 3, 4, ..., 8 leaves that give the output of their first two leaves alone: 6 of 6
+one level down, [[A, B, C], D] equals [[A, B], D]: True; [A, [B, C, D]] equals [A, [B, C]]: True; a third element that is a subtree, [A, B, [C, D]] equals [A, B]: True
+in the nested shape no error comes: p2mr_sign_script([[A, B, C], D], 2, ...) returns a witness for D, the third leaf listed: True
+RESULT: third_element_left_out=True errors_raised=0 warnings=0 leaves_listed=2 spend_A_B=2/2 spend_C=IndexError flat_lists=6/6 nested=3/3 nested_index_shifts=True -> defect_reproduced=yes

@@ -1,0 +1,36 @@
+leaf: 0x20 <32-byte key, no type byte> OP_CHECKSIG under leaf version 0xc2; witness = [sig, script, control]
+signatures tried per first byte, at depth 0 and depth 1: len0, len1=00, len1=01, len2, len64, len65/ht01, len132/ht01, len520, len521, len6000, len6001
+
+first bytes for which EVERY non-empty signature of 1..6000 bytes spends the output, no verification run:
+  count = 249
+  the other first bytes: 0x01 0x02 0x03 0x40 0x41 0x42 0x43
+first bytes for which NO signature spends the output (script fails):
+  count = 7 : 0x01 0x02 0x03 0x40 0x41 0x42 0x43
+first bytes with any other pattern: count = 0
+
+why the failing cases fail (key class, signature, reason) -> cases:
+  defined  len0         eval-false         14
+  defined  len132/ht01  budget             1
+  defined  len132/ht01  key-data-length    13
+  defined  len1=00      budget             5
+  defined  len1=00      key-data-length    9
+  defined  len1=01      budget             5
+  defined  len1=01      key-data-length    9
+  defined  len2         budget             5
+  defined  len2         key-data-length    9
+  defined  len520       key-data-length    14
+  defined  len521       key-data-length    14
+  defined  len6000      key-data-length    14
+  defined  len6001      initial-stack      14
+  defined  len64        budget             3
+  defined  len64        key-data-length    11
+  defined  len65/ht01   budget             3
+  defined  len65/ht01   key-data-length    11
+  unknown  len0         eval-false         498
+  unknown  len6001      initial-stack      498
+
+control, the same 256 keys prefixed with 0x01 (33 bytes):
+  a 65-byte signature reaches BIP340 verification and fails when that fails: 256 of 256
+  a 1-byte signature fails before any verification: 256 of 256 {'budget': 256} (the 41-byte witness is under the cost of 50)
+
+RESULT: unknown_first_bytes=249 of 256 (97.2656%), failing_first_bytes=7, other=0, prefixed_reach_verify=256, prefixed_short_sig_fail=256; as_the_text_implies=yes

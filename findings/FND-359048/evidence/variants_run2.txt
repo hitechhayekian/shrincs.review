@@ -1,0 +1,22 @@
+-- the helpers of bip-waystone.md
+taproot_tree_helper: script_tree[0], script_tree[1] on a list of 3         returns the output of the first two
+taproot_tree_helper: script_tree[0], script_tree[1] on a list of 1         IndexError
+taproot_tree_helper: "leaf_version, script = script_tree" on a tuple of 3  ValueError
+taproot_tree_helper: "leaf_version, script = script_tree" on a tuple of 1  ValueError
+p2mr_sign_script: info[script_num] with script_num = 3 (three leaves)      IndexError
+p2mr_sign_script: info[script_num] with script_num = -1                    returns the witness of leaf 2
+    that witness is a correct one for a real leaf: proof accepted, script would run
+p2mr_sign_script: script_tree = [A, B, C], script_num = 2                  IndexError
+bytes([leaf_version]) with leaf_version = 256                              ValueError
+"inputs + [script, control_block]" with inputs a tuple                     TypeError
+p2mr_sign_script: info[script_num] with script_num = True                  returns the witness of leaf 1
+taproot_tree_helper: a branch given as a dict {0: A, 1: B, 2: C}           returns the output of the first two
+-- the same function in the pinned bip-0341.mediawiki (Taproot)
+taproot_tree_helper of BIP341 on [A, B, C]: Merkle root equals that of [A, B]: True (the text is the same as in bip-waystone.md: True)
+-- the BIP 360 reference p2mr.py
+compute_merkle_root([A, B, C])                                             ValueError: expected binary branch, got 3 children
+compute_control_block(0, [A, B, C])                                        ValueError: compute_control_block: invalid tree node
+-- the node test framework (bitcoin-dev d8b78453, test/functional/test_framework)
+p2mr_construct on a list of 3 leaves: 3 leaves in the result, root differs from that of the first two: True (it splits a longer list in halves)
+sites that return a result for a wrong argument: 4: taproot_tree_helper: script_tree[0], script_tree[1] on a list of 3; p2mr_sign_script: info[script_num] with script_num = -1; p2mr_sign_script: info[script_num] with script_num = True; taproot_tree_helper: a branch given as a dict {0: A, 1: B, 2: C}
+RESULT: argument_cases_tried=11 raised=7 returned=4 (a branch longer than two, as a list and as a dict, leaves elements out; the index -1 and the index True return a correct witness of a real leaf) bip341_text_same_behaviour=True bip360_reference_refuses=True node_framework_keeps_all_leaves=True -> as_described=yes
